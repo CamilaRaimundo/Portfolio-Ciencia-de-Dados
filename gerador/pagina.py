@@ -127,7 +127,6 @@ def montar(projetos: Sequence[Projeto], degraus: Sequence[dict[str, Any]]) -> st
   </section>
 </main>
 <footer class="faixa rodape">
-  <p><strong>Uso de IA.</strong> Este projeto foi estruturado com apoio de ferramentas de IA generativa. Modelagem, regras de negócio, revisão do código e conclusões foram revisadas e validadas por Camila Pereira Raimundo.</p>
   <p>Dados reais: ONS, Dados Abertos (CC BY); State of Data Brazil, Data Hackers e Bain &amp; Company (CC BY-NC-SA 4.0). Fontes tipográficas Atkinson Hyperlegible Next e IBM Plex Mono, licença SIL OFL 1.1.</p>
 </footer>
 </body>
