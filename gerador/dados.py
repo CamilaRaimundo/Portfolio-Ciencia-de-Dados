@@ -251,7 +251,7 @@ def p3(raiz: Path) -> Projeto:
             (_ACENTOS.get(n, n), f"{f.decimal(a, 2)} ms para {f.decimal(d, 2)} ms")
             for n, a, d, _ in pontuais
         ],
-        ferramentas=["PostgreSQL", "SQL Server", "DuckDB", "EXPLAIN ANALYZE"],
+        ferramentas=["PostgreSQL", "DuckDB", "EXPLAIN ANALYZE", "índice"],
     )
 
 
