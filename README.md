@@ -15,6 +15,9 @@ e modelo têm execução.
 | P6 | `analisar` | idem | pessoas no experimento |
 | P7 | `analisar` | idem | linhas lidas e horas da série |
 | P8 | `analisar` | idem | respondentes |
+| P9 | cada asset (`carteira_cobranca`, `modelo_propensao`, `warehouse_ecommerce`) | idem; o Dagster guarda também os metadados de cada materialização | linhas de modelagem e nós do dbt |
+| P10 | `avaliar` | idem; a pergunta nunca vai para o log | trechos indexados |
+| P11 | `demonstrar`, `rodar` | idem; o log de evidência leva o id do item e o motivo, nunca o valor | itens por estado (feito, erro de negócio, erro de sistema) |
 
 Toda execução grava, na pasta `PIPELINE_METRICAS_DIR` (padrão `metricas/`):
 
