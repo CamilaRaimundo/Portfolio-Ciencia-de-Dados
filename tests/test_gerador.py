@@ -35,9 +35,9 @@ class TestFormato:
 
 
 class TestNumerosVemDosProjetos:
-    def test_oito_projetos_nas_duas_trilhas(self):
+    def test_onze_projetos_nas_duas_trilhas(self):
         lista = projetos()
-        assert [p.codigo for p in lista] == [f"P{i}" for i in range(1, 9)]
+        assert sorted(int(p.codigo[1:]) for p in lista) == list(range(1, 12))
         assert {p.trilha for p in lista} == {"BI", "Ciência de Dados"}
 
     def test_auc_do_p5_e_a_do_json(self, pagina):
@@ -107,10 +107,10 @@ class TestSegurancaEAcessibilidade:
 
     def test_todo_grafico_tem_titulo_descricao_e_tabela(self, pagina):
         graficos = re.findall(r'<svg class="grafico".*?</svg>', pagina, flags=re.DOTALL)
-        assert len(graficos) == 8
+        assert len(graficos) == 11
         for svg in graficos:
             assert 'role="img"' in svg and "<title>" in svg and "<desc>" in svg
-        assert pagina.count("Ver os números do gráfico") == 8
+        assert pagina.count("Ver os números do gráfico") == 11
 
     def test_texto_de_arquivo_e_escapado(self):
         svg = g.barras([g.Barra("<script>x</script>", 1.0, "1")], "t", "d")

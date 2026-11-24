@@ -1,7 +1,7 @@
 """Leitura do que cada projeto mediu.
 
 Nenhum número do site é digitado: tudo sai do `resultados/resultados.json`
-de cada projeto (P1, P4 a P8), da tabela de conferência do P2 e do documento
+de cada projeto (P1, P4 a P11), da tabela de conferência do P2 e do documento
 de otimização que o script de medição do P3 grava. Se um desses arquivos
 mudar de forma, a construção falha aqui, em vez de publicar número velho.
 """
@@ -347,7 +347,7 @@ def p5(raiz: Path) -> Projeto:
             (nomes[n], f"AUC {f.decimal(teste[n]['auc'])}; sem acordo {f.decimal(frio[n]['auc'])}")
             for n in nomes
         ],
-        ferramentas=["LightGBM", "scikit-learn", "MLflow", "FastAPI", "PSI"],
+        ferramentas=["LightGBM", "scikit-learn", "MLflow", "FastAPI", "PSI", "AWS (OpenTofu)"],
     )
 
 
@@ -510,8 +510,179 @@ def p8(raiz: Path) -> Projeto:
     )
 
 
+def p9(raiz: Path) -> Projeto:
+    pasta = "p9-orquestracao-dagster"
+    d = _json(raiz, pasta)
+    normal = _campo(d, "execucao_normal")
+    bloqueio = _campo(d, "execucao_com_limite_zerado")
+    carteira = _campo(normal, "assets", "carteira_cobranca")
+    modelo = _campo(normal, "assets", "modelo_propensao")
+    dbt = _campo(normal, "assets", "warehouse_ecommerce")
+    if not normal["sucesso"] or not bloqueio["modelo_bloqueado"]:
+        raise FonteInvalida("a medição do P9 não comprovou o bloqueio")
+    nomes = {
+        "carteira_cobranca": "Carteira (P1)",
+        "modelo_propensao": "Modelo (P5)",
+        "warehouse_ecommerce": "Warehouse (P4)",
+    }
+    produzidos = set(bloqueio["assets_produzidos"])
+    return Projeto(
+        codigo="P9",
+        pasta=pasta,
+        titulo="Orquestração dos pipelines com Dagster",
+        trilha="BI",
+        pergunta="Quem roda o quê, em que ordem, e o que acontece quando o dado de origem vem ruim?",
+        selo="Dados simulados",
+        fonte="Bases do P1 e do P3, os mesmos pipelines do P1, P4 e P5",
+        numeros=[
+            Numero(f.inteiro(carteira["linhas_lidas"]), "linhas lidas na carteira por execução"),
+            Numero(f.percentual(carteira["taxa_de_rejeicao"]), "rejeitadas, contra o limite de 5%"),
+            Numero(f.inteiro(dbt["nos_dbt"]), "nós do dbt construídos e testados sem aviso"),
+        ],
+        achado=(
+            "Com o limite de rejeição zerado, a checagem reprova e o modelo não roda; "
+            "o warehouse, que não depende da carteira, segue."
+        ),
+        grafico=g.barras(
+            [
+                g.Barra(
+                    rotulo,
+                    1.0 if chave in produzidos else 0.0,
+                    "produzido" if chave in produzidos else "bloqueado pela checagem",
+                    destaque=chave not in produzidos,
+                )
+                for chave, rotulo in nomes.items()
+            ],
+            "Assets produzidos com o limite de rejeição zerado, P9",
+            "Barras dos três assets na execução com a checagem reprovando: "
+            "carteira e warehouse produzidos, modelo bloqueado.",
+            anotacao=f"na execução normal, os três; modelo com AUC {f.decimal(modelo['auc_teste'])}",
+        ),
+        tabela=[
+            (nome, "passou" if passou else "reprovou")
+            for nome, passou in normal["checagens"].items()
+        ]
+        + [("modelo com limite zerado", "não rodou")],
+        ferramentas=["Dagster", "asset check", "FreshnessPolicy", "RetryPolicy", "dbt"],
+    )
+
+
+def p10(raiz: Path) -> Projeto:
+    pasta = "p10-assistente-dados-rag"
+    d = _json(raiz, pasta)
+    unica = _campo(d, "recuperacao", "palavra_unica_com_erro")
+    normal = float(_campo(d, "recuperacao", "sem_erro", "hibrido", "recall", "3"))
+    modos = [
+        ("palavra", "Só palavra (BM25)"),
+        ("caractere", "Só caractere"),
+        ("hibrido", "Híbrido (RRF)"),
+    ]
+    acertos = {m: float(_campo(unica, m, "recall", "3")) for m, _ in modos}
+    return Projeto(
+        codigo="P10",
+        pasta=pasta,
+        titulo="Assistente que responde sobre os projetos, com citação",
+        trilha="Ciência de Dados",
+        pergunta="Dá para perguntar sobre a documentação e ter resposta com fonte, sem inventar?",
+        selo="Dados reais",
+        fonte=f"Documentação do próprio portfólio, {f.inteiro(_campo(d, 'trechos'))} trechos",
+        numeros=[
+            Numero(
+                f.percentual(normal, 0), "das perguntas acham o trecho certo entre os 3 primeiros"
+            ),
+            Numero(
+                f.percentual(_campo(d, "recusa_fora_do_assunto"), 0),
+                "das perguntas fora do assunto são recusadas",
+            ),
+            Numero(
+                f.percentual(_campo(d, "citacoes_validas"), 0), "das citações apontam trecho real"
+            ),
+        ],
+        achado=(
+            "A busca por caractere salva a palavra digitada errado, "
+            "onde a busca por palavra se perde."
+        ),
+        grafico=g.barras(
+            [
+                g.Barra(nome, acertos[m], f.percentual(acertos[m], 0), m == "hibrido")
+                for m, nome in modos
+            ],
+            "Acerto entre os 3 primeiros com uma palavra digitada errado, P10",
+            "Barras do recall no top 3 de cada modo de busca quando a pergunta é uma "
+            "palavra só, com erro de digitação.",
+            anotacao="perguntas de uma palavra com erro de digitação",
+        ),
+        tabela=[(nome, f.percentual(acertos[m], 1)) for m, nome in modos],
+        ferramentas=["RAG", "BM25", "TF-IDF", "RRF", "LLM com citação", "avaliação"],
+    )
+
+
+def p11(raiz: Path) -> Projeto:
+    pasta = "p11-robo-conciliacao"
+    d = _json(raiz, pasta)
+    estados = _campo(d, "estados")
+    defeitos = _campo(d, "defeitos_no_lote")
+    conciliacao = _campo(d, "conciliacao")
+    if not conciliacao["bate"]:
+        raise FonteInvalida("a conciliação do P11 não bateu")
+    itens = [
+        ("Baixados no portal", estados["feito"], False),
+        ("Valor divergente", defeitos["valor_divergente"], True),
+        ("Boleto inexistente", defeitos["boleto_inexistente"], True),
+        ("Erro de sistema sem resolver", estados["erro_sistema"], False),
+    ]
+    falha = f.percentual(_campo(d, "chance_de_falha_do_portal"), 0)
+    return Projeto(
+        codigo="P11",
+        pasta=pasta,
+        titulo="Robô de conciliação de pagamentos (RPA)",
+        trilha="BI",
+        pergunta="Como baixar 2 mil pagamentos num portal instável sem baixar nenhum duas vezes?",
+        selo="Dados simulados",
+        fonte="Lote e portal legado simulados, com falha aleatória",
+        numeros=[
+            Numero(f.inteiro(_campo(d, "itens")), f"itens com o portal falhando {falha} das vezes"),
+            Numero(f.inteiro(estados["erro_sistema"]), "itens perdidos por erro de sistema"),
+            Numero(
+                f.inteiro(estados["erro_negocio"]),
+                "separados para uma pessoa analisar, com o motivo",
+            ),
+        ],
+        achado=(
+            "A conciliação no fim confere o portal contra a fila: cada baixa feita aparece uma vez."
+        ),
+        grafico=g.barras(
+            [
+                g.Barra(nome, float(valor), f.inteiro(valor), destaque)
+                for nome, valor, destaque in itens
+            ],
+            "Destino de cada item do lote, P11",
+            "Barras com a quantidade de itens baixados, separados por valor divergente "
+            "ou boleto inexistente, e perdidos por erro de sistema.",
+            anotacao=(
+                f"{f.inteiro(conciliacao['efetivados_no_portal'])} baixas no portal, "
+                f"{f.inteiro(conciliacao['feitos_pelo_robo'])} na fila"
+            ),
+        ),
+        tabela=[(nome, f.inteiro(valor)) for nome, valor, _ in itens],
+        ferramentas=["Python", "REFramework", "fila com SQLite", "httpx", "idempotência"],
+    )
+
+
 def projetos(raiz: Path = RAIZ) -> list[Projeto]:
-    return [p1(raiz), p2(raiz), p3(raiz), p4(raiz), p5(raiz), p6(raiz), p7(raiz), p8(raiz)]
+    return [
+        p1(raiz),
+        p2(raiz),
+        p3(raiz),
+        p4(raiz),
+        p9(raiz),
+        p11(raiz),
+        p5(raiz),
+        p6(raiz),
+        p7(raiz),
+        p8(raiz),
+        p10(raiz),
+    ]
 
 
 def trilha_de_carreira(raiz: Path = RAIZ) -> list[dict[str, Any]]:

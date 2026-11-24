@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Camila Pereira Raimundo | BI e ciência de dados</title>
-<meta name="description" content="Oito projetos de BI e ciência de dados, com os números que cada um mediu.">
+<meta name="description" content="Onze projetos de BI e ciência de dados, com os números que cada um mediu.">
 <link rel="preload" href="fontes/atkinson-hyperlegible-next-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="estilo.css">
 </head>
@@ -17,14 +17,14 @@
   <div class="faixa">
     <h1>Camila Pereira Raimundo</h1>
     <p class="subtitulo">Dados, do SQL ao modelo. BI agora, ciência de dados a seguir.</p>
-    <p class="apresentacao">Oito projetos com dado simulado ou público, cada um com teste, guia de estudo e os números que ele mediu de verdade. Os gráficos abaixo são gerados dos resultados de cada projeto, sem número digitado à mão.</p>
+    <p class="apresentacao">Onze projetos com dado simulado ou público, cada um com teste, guia de estudo e os números que ele mediu de verdade. Os gráficos abaixo são gerados dos resultados de cada projeto, sem número digitado à mão.</p>
     <p class="acoes"><a class="botao" href="https://github.com/CamilaRaimundo/portfolio-dados">Ver os projetos no GitHub</a> <a class="link" href="https://www.linkedin.com/in/camila-pereira-raimundo">LinkedIn</a></p>
   </div>
 </header>
 <main id="conteudo">
   <nav class="faixa indice" aria-label="Índice dos projetos">
     <h2>Índice</h2>
-    <ol><li><a href="#p1"><span class="codigo">P1</span> MIS de recuperação de crédito</a></li><li><a href="#p2"><span class="codigo">P2</span> Relatório gerencial automatizado em Excel</a></li><li><a href="#p3"><span class="codigo">P3</span> SQL analítico sobre o e-commerce da Olist</a></li><li><a href="#p4"><span class="codigo">P4</span> Analytics engineering com dbt</a></li><li><a href="#p5"><span class="codigo">P5</span> Propensão a pagamento, do dado ao serviço</a></li><li><a href="#p6"><span class="codigo">P6</span> Teste A/B de mensagens de cobrança</a></li><li><a href="#p7"><span class="codigo">P7</span> Energia solar no Nordeste: previsão, corte e falha</a></li><li><a href="#p8"><span class="codigo">P8</span> Mercado de dados no Brasil</a></li><li><a href="#carreira"><span class="codigo">→</span> Carreira</a></li></ol>
+    <ol><li><a href="#p1"><span class="codigo">P1</span> MIS de recuperação de crédito</a></li><li><a href="#p2"><span class="codigo">P2</span> Relatório gerencial automatizado em Excel</a></li><li><a href="#p3"><span class="codigo">P3</span> SQL analítico sobre o e-commerce da Olist</a></li><li><a href="#p4"><span class="codigo">P4</span> Analytics engineering com dbt</a></li><li><a href="#p9"><span class="codigo">P9</span> Orquestração dos pipelines com Dagster</a></li><li><a href="#p11"><span class="codigo">P11</span> Robô de conciliação de pagamentos (RPA)</a></li><li><a href="#p5"><span class="codigo">P5</span> Propensão a pagamento, do dado ao serviço</a></li><li><a href="#p6"><span class="codigo">P6</span> Teste A/B de mensagens de cobrança</a></li><li><a href="#p7"><span class="codigo">P7</span> Energia solar no Nordeste: previsão, corte e falha</a></li><li><a href="#p8"><span class="codigo">P8</span> Mercado de dados no Brasil</a></li><li><a href="#p10"><span class="codigo">P10</span> Assistente que responde sobre os projetos, com citação</a></li><li><a href="#carreira"><span class="codigo">→</span> Carreira</a></li></ol>
   </nav>
   <section class="faixa" aria-labelledby="trilha-bi">
     <h2 id="trilha-bi">Trilha de BI</h2>
@@ -105,6 +105,44 @@
     </details>
   </figure>
 </article>
+<article class="projeto" id="p9" aria-labelledby="titulo-p9">
+  <div class="projeto-texto">
+    <p class="codigo">P9</p>
+    <h3 id="titulo-p9">Orquestração dos pipelines com Dagster</h3>
+    <p class="pergunta">Quem roda o quê, em que ordem, e o que acontece quando o dado de origem vem ruim?</p>
+    <p><span class="selo">Dados simulados</span> <span class="fonte">Bases do P1 e do P3, os mesmos pipelines do P1, P4 e P5</span></p>
+    <dl class="numeros"><div class="numero"><dt>225.519</dt><dd>linhas lidas na carteira por execução</dd></div><div class="numero"><dt>1,0%</dt><dd>rejeitadas, contra o limite de 5%</dd></div><div class="numero"><dt>92</dt><dd>nós do dbt construídos e testados sem aviso</dd></div></dl>
+    <p class="achado">Com o limite de rejeição zerado, a checagem reprova e o modelo não roda; o warehouse, que não depende da carteira, segue.</p>
+    <ul class="ferramentas" aria-label="Ferramentas"><li>Dagster</li><li>asset check</li><li>FreshnessPolicy</li><li>RetryPolicy</li><li>dbt</li></ul>
+    <p><a class="link" href="https://github.com/CamilaRaimundo/portfolio-dados/tree/main/p9-orquestracao-dagster">Ler o P9 no GitHub</a></p>
+  </div>
+  <figure class="projeto-grafico">
+    <svg class="grafico" viewBox="0 0 560 204" role="img" aria-label="Assets produzidos com o limite de rejeição zerado, P9"><title>Assets produzidos com o limite de rejeição zerado, P9</title><desc>Barras dos três assets na execução com a checagem reprovando: carteira e warehouse produzidos, modelo bloqueado.</desc><rect class="folha" x="0" y="0" width="560" height="204" fill="url(#mm)"/><text class="rotulo" x="16.0" y="30.0" text-anchor="start">Carteira (P1)</text><rect class="barra" x="16" y="38" width="408.0" height="16"/><text class="valor" x="432.0" y="52.0" text-anchor="start">produzido</text><text class="rotulo" x="16.0" y="82.0" text-anchor="start">Modelo (P5)</text><rect class="barra destaque" x="16" y="90" width="1.0" height="16"/><text class="valor" x="25.0" y="104.0" text-anchor="start">bloqueado pela checagem</text><text class="rotulo" x="16.0" y="134.0" text-anchor="start">Warehouse (P4)</text><rect class="barra" x="16" y="142" width="408.0" height="16"/><text class="valor" x="432.0" y="156.0" text-anchor="start">produzido</text><text class="anotacao" x="16.0" y="194.0" text-anchor="start">na execução normal, os três; modelo com AUC 0,931</text></svg>
+    <details>
+      <summary>Ver os números do gráfico</summary>
+      <div class="tabela-rolagem"><table><tbody><tr><th scope="row">dbt_sem_aviso</th><td>passou</td></tr><tr><th scope="row">modelo_supera_a_regra</th><td>passou</td></tr><tr><th scope="row">rejeicao_dentro_do_limite</th><td>passou</td></tr><tr><th scope="row">modelo com limite zerado</th><td>não rodou</td></tr></tbody></table></div>
+    </details>
+  </figure>
+</article>
+<article class="projeto" id="p11" aria-labelledby="titulo-p11">
+  <div class="projeto-texto">
+    <p class="codigo">P11</p>
+    <h3 id="titulo-p11">Robô de conciliação de pagamentos (RPA)</h3>
+    <p class="pergunta">Como baixar 2 mil pagamentos num portal instável sem baixar nenhum duas vezes?</p>
+    <p><span class="selo">Dados simulados</span> <span class="fonte">Lote e portal legado simulados, com falha aleatória</span></p>
+    <dl class="numeros"><div class="numero"><dt>2.000</dt><dd>itens com o portal falhando 10% das vezes</dd></div><div class="numero"><dt>0</dt><dd>itens perdidos por erro de sistema</dd></div><div class="numero"><dt>157</dt><dd>separados para uma pessoa analisar, com o motivo</dd></div></dl>
+    <p class="achado">A conciliação no fim confere o portal contra a fila: cada baixa feita aparece uma vez.</p>
+    <ul class="ferramentas" aria-label="Ferramentas"><li>Python</li><li>REFramework</li><li>fila com SQLite</li><li>httpx</li><li>idempotência</li></ul>
+    <p><a class="link" href="https://github.com/CamilaRaimundo/portfolio-dados/tree/main/p11-robo-conciliacao">Ler o P11 no GitHub</a></p>
+  </div>
+  <figure class="projeto-grafico">
+    <svg class="grafico" viewBox="0 0 560 256" role="img" aria-label="Destino de cada item do lote, P11"><title>Destino de cada item do lote, P11</title><desc>Barras com a quantidade de itens baixados, separados por valor divergente ou boleto inexistente, e perdidos por erro de sistema.</desc><rect class="folha" x="0" y="0" width="560" height="256" fill="url(#mm)"/><text class="rotulo" x="16.0" y="30.0" text-anchor="start">Baixados no portal</text><rect class="barra" x="16" y="38" width="408.0" height="16"/><text class="valor" x="432.0" y="52.0" text-anchor="start">1.843</text><text class="rotulo" x="16.0" y="82.0" text-anchor="start">Valor divergente</text><rect class="barra destaque" x="16" y="90" width="20.4" height="16"/><text class="valor" x="44.4" y="104.0" text-anchor="start">92</text><text class="rotulo" x="16.0" y="134.0" text-anchor="start">Boleto inexistente</text><rect class="barra destaque" x="16" y="142" width="14.4" height="16"/><text class="valor" x="38.4" y="156.0" text-anchor="start">65</text><text class="rotulo" x="16.0" y="186.0" text-anchor="start">Erro de sistema sem resolver</text><rect class="barra" x="16" y="194" width="1.0" height="16"/><text class="valor" x="25.0" y="208.0" text-anchor="start">0</text><text class="anotacao" x="16.0" y="246.0" text-anchor="start">1.843 baixas no portal, 1.843 na fila</text></svg>
+    <details>
+      <summary>Ver os números do gráfico</summary>
+      <div class="tabela-rolagem"><table><tbody><tr><th scope="row">Baixados no portal</th><td>1.843</td></tr><tr><th scope="row">Valor divergente</th><td>92</td></tr><tr><th scope="row">Boleto inexistente</th><td>65</td></tr><tr><th scope="row">Erro de sistema sem resolver</th><td>0</td></tr></tbody></table></div>
+    </details>
+  </figure>
+</article>
   </section>
   <section class="faixa" aria-labelledby="trilha-ciencia">
     <h2 id="trilha-ciencia">Trilha de ciência de dados</h2>
@@ -117,7 +155,7 @@
     <p><span class="selo">Dados simulados</span> <span class="fonte">Carteira do P1, montada no ponto do tempo</span></p>
     <dl class="numeros"><div class="numero"><dt>0,931</dt><dd>de AUC, contra 0,872 da regra</dd></div><div class="numero"><dt>89,0%</dt><dd>de quem paga está nos 30% de maior score</dd></div><div class="numero"><dt>0,608</dt><dd>de AUC sem acordo em andamento: onde o modelo ajuda pouco</dd></div></dl>
     <p class="achado">Ganho de 0,059 de AUC sobre a regra, com intervalo de 0,053 a 0,065.</p>
-    <ul class="ferramentas" aria-label="Ferramentas"><li>LightGBM</li><li>scikit-learn</li><li>MLflow</li><li>FastAPI</li><li>PSI</li></ul>
+    <ul class="ferramentas" aria-label="Ferramentas"><li>LightGBM</li><li>scikit-learn</li><li>MLflow</li><li>FastAPI</li><li>PSI</li><li>AWS (OpenTofu)</li></ul>
     <p><a class="link" href="https://github.com/CamilaRaimundo/portfolio-dados/tree/main/p5-propensao-pagamento">Ler o P5 no GitHub</a></p>
   </div>
   <figure class="projeto-grafico">
@@ -182,6 +220,25 @@
     <details>
       <summary>Ver os números do gráfico</summary>
       <div class="tabela-rolagem"><table><tbody><tr><th scope="row">Analista de BI Júnior</th><td>R$ 3.469 (57 respostas)</td></tr><tr><th scope="row">Analista de BI Pleno</th><td>R$ 6.040 (81 respostas)</td></tr><tr><th scope="row">Analista de BI Sênior</th><td>R$ 9.043 (58 respostas)</td></tr><tr><th scope="row">Cientista de Dados Pleno</th><td>R$ 9.265 (139 respostas)</td></tr><tr><th scope="row">Cientista de Dados Sênior</th><td>R$ 14.638 (144 respostas)</td></tr></tbody></table></div>
+    </details>
+  </figure>
+</article>
+<article class="projeto" id="p10" aria-labelledby="titulo-p10">
+  <div class="projeto-texto">
+    <p class="codigo">P10</p>
+    <h3 id="titulo-p10">Assistente que responde sobre os projetos, com citação</h3>
+    <p class="pergunta">Dá para perguntar sobre a documentação e ter resposta com fonte, sem inventar?</p>
+    <p><span class="selo reais">Dados reais</span> <span class="fonte">Documentação do próprio portfólio, 334 trechos</span></p>
+    <dl class="numeros"><div class="numero"><dt>100%</dt><dd>das perguntas acham o trecho certo entre os 3 primeiros</dd></div><div class="numero"><dt>100%</dt><dd>das perguntas fora do assunto são recusadas</dd></div><div class="numero"><dt>100%</dt><dd>das citações apontam trecho real</dd></div></dl>
+    <p class="achado">A busca por caractere salva a palavra digitada errado, onde a busca por palavra se perde.</p>
+    <ul class="ferramentas" aria-label="Ferramentas"><li>RAG</li><li>BM25</li><li>TF-IDF</li><li>RRF</li><li>LLM com citação</li><li>avaliação</li></ul>
+    <p><a class="link" href="https://github.com/CamilaRaimundo/portfolio-dados/tree/main/p10-assistente-dados-rag">Ler o P10 no GitHub</a></p>
+  </div>
+  <figure class="projeto-grafico">
+    <svg class="grafico" viewBox="0 0 560 204" role="img" aria-label="Acerto entre os 3 primeiros com uma palavra digitada errado, P10"><title>Acerto entre os 3 primeiros com uma palavra digitada errado, P10</title><desc>Barras do recall no top 3 de cada modo de busca quando a pergunta é uma palavra só, com erro de digitação.</desc><rect class="folha" x="0" y="0" width="560" height="204" fill="url(#mm)"/><text class="rotulo" x="16.0" y="30.0" text-anchor="start">Só palavra (BM25)</text><rect class="barra" x="16" y="38" width="306.0" height="16"/><text class="valor" x="330.0" y="52.0" text-anchor="start">75%</text><text class="rotulo" x="16.0" y="82.0" text-anchor="start">Só caractere</text><rect class="barra" x="16" y="90" width="408.0" height="16"/><text class="valor" x="432.0" y="104.0" text-anchor="start">100%</text><text class="rotulo" x="16.0" y="134.0" text-anchor="start">Híbrido (RRF)</text><rect class="barra destaque" x="16" y="142" width="357.0" height="16"/><text class="valor" x="381.0" y="156.0" text-anchor="start">88%</text><text class="anotacao" x="16.0" y="194.0" text-anchor="start">perguntas de uma palavra com erro de digitação</text></svg>
+    <details>
+      <summary>Ver os números do gráfico</summary>
+      <div class="tabela-rolagem"><table><tbody><tr><th scope="row">Só palavra (BM25)</th><td>75,0%</td></tr><tr><th scope="row">Só caractere</th><td>100,0%</td></tr><tr><th scope="row">Híbrido (RRF)</th><td>87,5%</td></tr></tbody></table></div>
     </details>
   </figure>
 </article>

@@ -87,7 +87,7 @@ def montar(projetos: Sequence[Projeto], degraus: Sequence[dict[str, Any]]) -> st
 <meta http-equiv="Content-Security-Policy" content="{CSP}">
 <meta name="referrer" content="no-referrer">
 <title>Camila Pereira Raimundo | BI e ciência de dados</title>
-<meta name="description" content="Oito projetos de BI e ciência de dados, com os números que cada um mediu.">
+<meta name="description" content="Onze projetos de BI e ciência de dados, com os números que cada um mediu.">
 <link rel="preload" href="fontes/atkinson-hyperlegible-next-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="estilo.css">
 </head>
@@ -98,7 +98,7 @@ def montar(projetos: Sequence[Projeto], degraus: Sequence[dict[str, Any]]) -> st
   <div class="faixa">
     <h1>Camila Pereira Raimundo</h1>
     <p class="subtitulo">Dados, do SQL ao modelo. BI agora, ciência de dados a seguir.</p>
-    <p class="apresentacao">Oito projetos com dado simulado ou público, cada um com teste, guia de estudo e os números que ele mediu de verdade. Os gráficos abaixo são gerados dos resultados de cada projeto, sem número digitado à mão.</p>
+    <p class="apresentacao">Onze projetos com dado simulado ou público, cada um com teste, guia de estudo e os números que ele mediu de verdade. Os gráficos abaixo são gerados dos resultados de cada projeto, sem número digitado à mão.</p>
     <p class="acoes"><a class="botao" href="{REPOSITORIO}">Ver os projetos no GitHub</a> <a class="link" href="{LINKEDIN}">LinkedIn</a></p>
   </div>
 </header>
