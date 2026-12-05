@@ -4,6 +4,10 @@ Nenhum número do site é digitado: tudo sai do `resultados/resultados.json`
 de cada projeto (P1, P4 a P11), da tabela de conferência do P2 e do documento
 de otimização que o script de medição do P3 grava. Se um desses arquivos
 mudar de forma, a construção falha aqui, em vez de publicar número velho.
+
+Cada projeto mora no seu repositório. A pasta `site/dados` guarda uma cópia
+desses arquivos, baixada da `main` de cada um por
+`scripts/sincronizar_resultados.py`, na mesma estrutura de pastas.
 """
 
 from __future__ import annotations
@@ -18,8 +22,10 @@ from typing import Any
 from gerador import formato as f
 from gerador import graficos as g
 
-RAIZ = Path(__file__).resolve().parents[2]
-REPOSITORIO = "https://github.com/CamilaRaimundo/portfolio-dados"
+RAIZ = Path(__file__).resolve().parents[1] / "dados"
+CONTA = "https://github.com/CamilaRaimundo"
+REPOSITORIO = f"{CONTA}/portfolio-dados"
+SITE_PRINCIPAL = "https://camila-raimundo.vercel.app"
 
 
 class FonteInvalida(ValueError):
@@ -49,7 +55,13 @@ class Projeto:
 
     @property
     def link(self) -> str:
-        return f"{REPOSITORIO}/tree/main/{self.pasta}"
+        """Repositório do projeto no GitHub."""
+        return f"{CONTA}/{self.pasta}"
+
+    @property
+    def site(self) -> str:
+        """Site próprio do projeto, publicado a partir do repositório dele."""
+        return f"https://camila-raimundo-{self.codigo.lower()}.vercel.app"
 
 
 def _json(raiz: Path, pasta: str) -> dict[str, Any]:
