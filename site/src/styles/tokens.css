@@ -1,0 +1,135 @@
+/*
+ * Tokens do site do portfólio. Única fonte de valores visuais.
+ * A identidade e o motivo de cada valor estão em DESIGN.md.
+ * Depois de trocar valores: node scripts/verificar-contraste.mjs
+ */
+
+/* Camada 1: primitivas. */
+:root {
+  /* Papel do caderno: branco frio, levemente esverdeado como o papel milimetrado. */
+  --papel-50: #fbfcfa;
+  --papel-100: #f2f5f1;
+  --papel-200: #e3e9e2;
+  --papel-300: #cfd9cf;
+  --papel-600: #5f6d64;
+  --papel-700: #46524a;
+  --papel-950: #151a17;
+
+  /* Grafite do lápis, para o tema escuro. */
+  --grafite-950: #111513;
+  --grafite-900: #181d1a;
+  --grafite-800: #222925;
+  --grafite-700: #2f3833;
+  --grafite-400: #84928a;
+  --grafite-200: #b3beb7;
+  --grafite-50: #edf1ee;
+
+  /* Tinta de caneta esferográfica azul: a anotação no caderno. */
+  --tinta-100: #e2e8fa;
+  --tinta-300: #a9bbf7;
+  --tinta-200: #c8d4fb;
+  --tinta-600: #2b4fbf;
+  --tinta-700: #1e3c9b;
+  --tinta-800: #152c74;
+  --tinta-950: #18214a;
+
+  /* Quadrícula do papel milimetrado. Só decoração, nunca texto. */
+  --verde-mm-claro-fino: #d9e7dc;
+  --verde-mm-claro-grosso: #b2cfba;
+  --verde-mm-escuro-fino: #1d2822;
+  --verde-mm-escuro-grosso: #2c3d33;
+
+  --green-100: #dcfde1;
+  --green-300: #9ce6ab;
+  --green-700: #006e30;
+  --green-950: #001f08;
+  --amber-100: #ffedcf;
+  --amber-300: #ffc47f;
+  --amber-700: #874a00;
+  --amber-950: #291200;
+  --red-100: #ffe6e1;
+  --red-300: #ffb5aa;
+  --red-700: #963730;
+  --red-950: #2f0a08;
+  --blue-100: #d5f8ff;
+  --blue-300: #8bdbff;
+  --blue-700: #00619b;
+  --blue-950: #001b31;
+
+  --font-display: 'Atkinson Hyperlegible Next', system-ui, sans-serif;
+  --font-body: 'Atkinson Hyperlegible Next', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  --radius-control: 0.25rem;
+  --radius-card: 0.25rem;
+  --radius-pill: 999px;
+
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* Camada 2: semânticas. */
+:root {
+  color-scheme: light dark;
+
+  --bg: light-dark(var(--papel-100), var(--grafite-950));
+  --surface: light-dark(var(--papel-50), var(--grafite-900));
+  --surface-muted: light-dark(var(--papel-200), var(--grafite-800));
+
+  --text: light-dark(var(--papel-950), var(--grafite-50));
+  --text-muted: light-dark(var(--papel-700), var(--grafite-200));
+
+  --border: light-dark(var(--papel-300), var(--grafite-700));
+  --border-strong: light-dark(var(--papel-600), var(--grafite-400));
+
+  --primary: light-dark(var(--tinta-700), var(--tinta-300));
+  --primary-hover: light-dark(var(--tinta-800), var(--tinta-200));
+  --on-primary: light-dark(var(--papel-50), var(--grafite-950));
+  --primary-subtle: light-dark(var(--tinta-100), var(--tinta-950));
+  --primary-text: light-dark(var(--tinta-700), var(--tinta-300));
+  --focus-ring: light-dark(var(--tinta-600), var(--tinta-300));
+
+  --grade-fina: light-dark(var(--verde-mm-claro-fino), var(--verde-mm-escuro-fino));
+  --grade-grossa: light-dark(var(--verde-mm-claro-grosso), var(--verde-mm-escuro-grosso));
+  /* Série de comparação no gráfico: grafite. O achado usa a tinta. */
+  --serie-base: light-dark(var(--papel-600), var(--grafite-400));
+
+  --success: light-dark(var(--green-700), var(--green-300));
+  --success-subtle: light-dark(var(--green-100), var(--green-950));
+  --warning: light-dark(var(--amber-700), var(--amber-300));
+  --warning-subtle: light-dark(var(--amber-100), var(--amber-950));
+  --danger: light-dark(var(--red-700), var(--red-300));
+  --danger-subtle: light-dark(var(--red-100), var(--red-950));
+  --info: light-dark(var(--blue-700), var(--blue-300));
+  --info-subtle: light-dark(var(--blue-100), var(--blue-950));
+}
+
+/*
+ * Camada 3: nomes que o exportador de tokens e a ferramenta de design leem.
+ * O navegador ignora este bloco (at-rule desconhecida); o site usa as camadas 1 e 2.
+ */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-text: var(--text);
+  --color-text-muted: var(--text-muted);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-on-primary: var(--on-primary);
+  --color-primary-subtle: var(--primary-subtle);
+  --color-primary-text: var(--primary-text);
+  --color-focus-ring: var(--focus-ring);
+  --color-grade-fina: var(--grade-fina);
+  --color-grade-grossa: var(--grade-grossa);
+  --color-serie-base: var(--serie-base);
+  --color-success: var(--success);
+  --color-success-subtle: var(--success-subtle);
+  --color-warning: var(--warning);
+  --color-warning-subtle: var(--warning-subtle);
+  --color-danger: var(--danger);
+  --color-danger-subtle: var(--danger-subtle);
+  --color-info: var(--info);
+  --color-info-subtle: var(--info-subtle);
+}
