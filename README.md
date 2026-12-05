@@ -1,6 +1,6 @@
 # Site do portfólio
 
-Página única com os oito projetos e o plano de carreira. É gerada em Python a
+Página única com os onze projetos e o plano de carreira. É gerada em Python a
 partir do que cada projeto mediu: nenhum número é digitado no HTML.
 
 ## Como funciona

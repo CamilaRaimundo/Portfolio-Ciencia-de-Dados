@@ -4,7 +4,7 @@
 
 ## 1. Visão geral
 
-- **Produto:** site estático do portfólio de BI e ciência de dados de Camila Pereira Raimundo, com os oito projetos e o plano de carreira.
+- **Produto:** site estático do portfólio de BI e ciência de dados de Camila Pereira Raimundo, com os onze projetos e o plano de carreira.
 - **Quem usa:** recrutadora técnica e gestora de dados, entre 25 e 50 anos, acostumadas a painel e a planilha; também a própria Camila, revendo o que vai explicar em entrevista.
 - **Onde usa:** computador no escritório, abrindo o link do currículo; celular, abrindo o link do LinkedIn. Conexão qualquer: a página não tem script e pesa menos de 100 KB sem as fontes.
 - **Tarefa principal:** entender em um minuto o que cada projeto mediu e abrir o código no GitHub.
