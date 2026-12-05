@@ -1,0 +1,158 @@
+# Integração contínua de portfolio-dados.
+#
+# qualidade    lint, formato, mypy --strict e testes rápidos com cobertura
+# site         gerador, contraste dos tokens e nenhuma cor solta
+# alertas      regras do Prometheus checadas e testadas com promtool
+# seguranca    segredo no histórico
+# workflows    actionlint e zizmor sobre os próprios workflows
+#
+# Roda em todo push e pull request para main (produção) e develop (teste).
+# Toda ferramenta baixada tem versão fixa e hash conferido, e toda action
+# está presa por SHA: depois do comprometimento do trivy-action em 03/2026,
+# tag de action não é confiável.
+
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  UV_FROZEN: "1"
+  UV_VERSION: "0.13.7"
+
+jobs:
+  qualidade:
+    name: Lint, tipos e testes do gerador do site
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Instalar uv
+        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        with:
+          version: ${{ env.UV_VERSION }}
+          enable-cache: true
+
+      - name: Sincronizar dependências
+        run: |
+          uv python install 3.12
+          uv sync --all-groups
+
+      - name: Estilo (ruff check)
+        run: uv run ruff check .
+
+      - name: Formato (ruff format)
+        run: uv run ruff format --check .
+
+      - name: Tipos (mypy --strict)
+        run: uv run mypy site/gerador
+
+      - name: Testes rápidos com cobertura
+        run: uv run pytest site -m "not integration and not live" --cov --cov-report=xml --cov-report=term
+
+      - name: Guardar relatório de cobertura
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: cobertura
+          path: coverage.xml
+          retention-days: 14
+
+  site:
+    name: Site, tokens e contraste
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Contraste dos tokens nos dois temas
+        working-directory: site
+        run: node scripts/verificar-contraste.mjs
+      - name: Testes do verificador e do exportador de tokens
+        working-directory: site
+        run: node --test tests/verificar-contraste.node-test.mjs tests/exportar-tokens.node-test.mjs
+      - name: Nenhuma cor fora dos tokens
+        working-directory: site
+        run: |
+          if grep -nE '#[0-9a-fA-F]{3,8}|rgba?[(]|hsla?[(]|oklch[(]' src/styles/site.css; then
+            echo "cor solta em site.css: use um token"; exit 1
+          fi
+
+  alertas:
+    name: Regras de alerta (promtool)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Checar e testar as regras
+        run: |
+          docker run --rm --entrypoint promtool -v "$PWD/observabilidade:/obs:ro" --workdir /obs \
+            prom/prometheus:v3.16.0 check rules regras/slo-api.yml regras/pipelines.yml
+          docker run --rm --entrypoint promtool -v "$PWD/observabilidade:/obs:ro" --workdir /obs \
+            prom/prometheus:v3.16.0 test rules teste-regras.yml
+
+  seguranca:
+    name: Segredos, dependências e SAST
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      GITLEAKS_VERSION: "8.30.1"
+      GITLEAKS_SHA256: "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Segredo em todo o histórico (gitleaks com hash conferido)
+        run: |
+          arquivo="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          curl -fsSLo "$arquivo" "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/${arquivo}"
+          echo "${GITLEAKS_SHA256}  ${arquivo}" | sha256sum --check
+          tar -xzf "$arquivo" gitleaks
+          ./gitleaks git . --redact --no-banner --exit-code 1
+
+  workflows:
+    name: Segurança dos workflows (actionlint e zizmor)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      ACTIONLINT_VERSION: "1.7.12"
+      ACTIONLINT_SHA256: "8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: actionlint (sintaxe, expressões e shellcheck do run)
+        run: |
+          arquivo="actionlint_${ACTIONLINT_VERSION}_linux_amd64.tar.gz"
+          curl -fsSLo "$arquivo" "https://github.com/rhysd/actionlint/releases/download/v${ACTIONLINT_VERSION}/${arquivo}"
+          echo "${ACTIONLINT_SHA256}  ${arquivo}" | sha256sum --check
+          tar -xzf "$arquivo" actionlint
+          ./actionlint -color
+
+      - name: Instalar uv
+        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        with:
+          version: ${{ env.UV_VERSION }}
+
+      - name: zizmor (injeção de template, permissão, action sem hash)
+        run: uvx --python 3.12 zizmor==1.33.1 --offline .github/workflows
