@@ -40,20 +40,18 @@ class TestNumerosVemDosProjetos:
     def test_onze_projetos_nas_duas_trilhas(self):
         lista = projetos()
         assert sorted(int(p.codigo[1:]) for p in lista) == list(range(1, 12))
-        assert {p.trilha for p in lista} == {"BI", "Ciência de Dados"}
+        assert {p.trilha for p in lista} == {"Análise e engenharia de dados", "Ciência de Dados"}
 
     def test_auc_do_p5_e_a_do_json(self, pagina):
         dados = json.loads(
-            (RAIZ / "p5-propensao-pagamento/resultados/resultados.json").read_text(encoding="utf-8")
+            (RAIZ / "Propensao-a-Pagamento/resultados/resultados.json").read_text(encoding="utf-8")
         )
         auc = dados["teste"][dados["modelo_escolhido"]]["auc"]
         assert f.decimal(auc) in pagina
 
     def test_corte_do_p7_e_o_do_json(self, pagina):
         dados = json.loads(
-            (RAIZ / "p7-previsao-energia-solar/resultados/resultados.json").read_text(
-                encoding="utf-8"
-            )
+            (RAIZ / "Previsao-Energia-Solar/resultados/resultados.json").read_text(encoding="utf-8")
         )
         assert f.percentual(dados["corte"]["fracao_cortada"]) in pagina
         assert f.inteiro(dados["alertas"]["so_pela_verificada"]) in pagina
@@ -74,7 +72,7 @@ class TestNumerosVemDosProjetos:
             p5(tmp_path)
 
     def test_campo_faltando_derruba_a_construcao(self, tmp_path):
-        pasta = tmp_path / "p5-propensao-pagamento" / "resultados"
+        pasta = tmp_path / "Propensao-a-Pagamento" / "resultados"
         pasta.mkdir(parents=True)
         (pasta / "resultados.json").write_text('{"teste": {}}', encoding="utf-8")
         with pytest.raises(FonteInvalida, match="campo ausente"):
@@ -185,6 +183,7 @@ class TestSiteDeCadaProjeto:
         assert "Ver os números do gráfico" in html
         assert f"https://github.com/CamilaRaimundo/{projeto.pasta}" in html
         assert "https://camila-raimundo.vercel.app" in html
+        assert projeto.codigo not in re.sub(r"<svg.*?</svg>", "", html, flags=re.DOTALL)
         for numero in projeto.numeros:
             assert escape(numero.valor) in html
 
@@ -201,7 +200,7 @@ class TestSiteDeCadaProjeto:
 
     def test_a_vitrine_aponta_para_o_site_de_cada_projeto(self, pagina):
         for p in projetos():
-            assert p.site == f"https://camila-raimundo-{p.codigo.lower()}.vercel.app"
+            assert p.site == f"https://{p.pasta.lower()}.vercel.app"
             assert f'href="{p.site}"' in pagina
 
     def test_o_exportador_monta_o_site_completo(self, tmp_path):
@@ -212,7 +211,7 @@ class TestSiteDeCadaProjeto:
         assert especificacao and especificacao.loader
         modulo = importlib.util.module_from_spec(especificacao)
         especificacao.loader.exec_module(modulo)
-        destino = modulo.exportar("p3-sql-analitico-ecommerce", tmp_path)
+        destino = modulo.exportar("SQL-Analitico-Ecommerce", tmp_path)
         assert (destino / "publico" / "index.html").exists()
         assert (destino / "publico" / "estilo.css").exists()
         assert list((destino / "publico" / "fontes").glob("*.woff2"))

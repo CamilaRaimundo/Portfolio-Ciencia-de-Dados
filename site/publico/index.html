@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<title>Camila Pereira Raimundo | BI e ciência de dados</title>
-<meta name="description" content="Onze projetos de BI e ciência de dados, com os números que cada um mediu.">
+<title>Camila Pereira Raimundo | Cientista de Dados</title>
+<meta name="description" content="Onze projetos de ciência de dados, com os números que cada um mediu.">
 <link rel="preload" href="fontes/atkinson-hyperlegible-next-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="estilo.css">
 </head>
@@ -16,7 +16,7 @@
 <header class="topo">
   <div class="faixa">
     <h1>Camila Pereira Raimundo</h1>
-    <p class="subtitulo">Dados, do SQL ao modelo. BI agora, ciência de dados a seguir.</p>
+    <p class="subtitulo">Cientista de Dados. Do SQL ao modelo em produção.</p>
     <p class="apresentacao">Onze projetos com dado simulado ou público, cada um com teste, guia de estudo e os números que ele mediu de verdade. Os gráficos abaixo são gerados dos resultados de cada projeto, sem número digitado à mão.</p>
     <p class="acoes"><a class="botao" href="https://github.com/CamilaRaimundo">Ver os projetos no GitHub</a> <a class="link" href="https://www.linkedin.com/in/camila-pereira-raimundo">LinkedIn</a></p>
   </div>
@@ -24,119 +24,113 @@
 <main id="conteudo">
   <nav class="faixa indice" aria-label="Índice dos projetos">
     <h2>Índice</h2>
-    <ol><li><a href="#p1"><span class="codigo">P1</span> MIS de recuperação de crédito</a></li><li><a href="#p2"><span class="codigo">P2</span> Relatório gerencial automatizado em Excel</a></li><li><a href="#p3"><span class="codigo">P3</span> SQL analítico sobre o e-commerce da Olist</a></li><li><a href="#p4"><span class="codigo">P4</span> Analytics engineering com dbt</a></li><li><a href="#p9"><span class="codigo">P9</span> Orquestração dos pipelines com Dagster</a></li><li><a href="#p11"><span class="codigo">P11</span> Robô de conciliação de pagamentos (RPA)</a></li><li><a href="#p5"><span class="codigo">P5</span> Propensão a pagamento, do dado ao serviço</a></li><li><a href="#p6"><span class="codigo">P6</span> Teste A/B de mensagens de cobrança</a></li><li><a href="#p7"><span class="codigo">P7</span> Energia solar no Nordeste: previsão, corte e falha</a></li><li><a href="#p8"><span class="codigo">P8</span> Mercado de dados no Brasil</a></li><li><a href="#p10"><span class="codigo">P10</span> Assistente que responde sobre os projetos, com citação</a></li><li><a href="#carreira"><span class="codigo">→</span> Carreira</a></li></ol>
+    <ol><li><a href="#mis-recuperacao-de-credito">MIS de Recuperação de Crédito</a></li><li><a href="#relatorio-gerencial-excel">Relatório Gerencial em Excel</a></li><li><a href="#sql-analitico-ecommerce">SQL Analítico em E-commerce</a></li><li><a href="#analytics-engineering-dbt">Analytics Engineering com dbt</a></li><li><a href="#orquestracao-com-dagster">Orquestração com Dagster</a></li><li><a href="#robo-de-conciliacao">Robô de Conciliação (RPA)</a></li><li><a href="#propensao-a-pagamento">Propensão a Pagamento</a></li><li><a href="#teste-ab-de-mensagens">Teste A/B de Mensagens</a></li><li><a href="#previsao-energia-solar">Previsão de Energia Solar no Nordeste</a></li><li><a href="#mercado-de-dados">Mercado de Dados no Brasil</a></li><li><a href="#assistente-de-dados-rag">Assistente de Dados com RAG</a></li><li><a href="#carreira">Mercado de dados</a></li></ol>
   </nav>
   <section class="faixa" aria-labelledby="trilha-bi">
-    <h2 id="trilha-bi">Trilha de BI</h2>
+    <h2 id="trilha-bi">Análise e engenharia de dados</h2>
     
-<article class="projeto" id="p1" aria-labelledby="titulo-p1">
+<article class="projeto" id="mis-recuperacao-de-credito" aria-labelledby="titulo-mis-recuperacao-de-credito">
   <div class="projeto-texto">
-    <p class="codigo">P1</p>
-    <h3 id="titulo-p1">MIS de recuperação de crédito</h3>
+    <h3 id="titulo-mis-recuperacao-de-credito">MIS de Recuperação de Crédito</h3>
     <p class="pergunta">Quanto a carteira recupera, por qual canal, e onde o funil perde gente?</p>
     <p><span class="selo">Dados simulados</span> <span class="fonte">Gerador próprio com semente fixa</span></p>
     <dl class="numeros"><div class="numero"><dt>18,0%</dt><dd>recuperado em 90 dias nas safras maduras</dd></div><div class="numero"><dt>14,2%</dt><dd>dos contatos com a pessoa certa viram acordo</dd></div><div class="numero"><dt>2.150</dt><dd>linhas barradas na qualidade, de 225.522</dd></div></dl>
     <p class="achado">O funil perde mais entre acionar e falar com a pessoa certa.</p>
     <ul class="ferramentas" aria-label="Ferramentas"><li>Power BI (PBIP)</li><li>DAX</li><li>RLS</li><li>SQL</li><li>Python</li><li>pandera</li></ul>
-    <p class="acoes"><a class="botao" href="https://camila-raimundo-p1.vercel.app">Site do P1</a> <a class="link" href="https://github.com/CamilaRaimundo/p1-mis-recuperacao-credito">Código do P1 no GitHub</a></p>
+    <p class="acoes"><a class="botao" href="https://mis-recuperacao-de-credito.vercel.app">Site do projeto</a> <a class="link" href="https://github.com/CamilaRaimundo/MIS-Recuperacao-de-Credito">Código no GitHub</a></p>
   </div>
   <figure class="projeto-grafico">
-    <svg class="grafico" viewBox="0 0 560 308" role="img" aria-label="Funil de cobrança do P1"><title>Funil de cobrança do P1</title><desc>Barras horizontais com a contagem de cada etapa do funil, de acionamentos a acordos.</desc><rect class="folha" x="0" y="0" width="560" height="308" fill="url(#mm)"/><text class="rotulo" x="16.0" y="30.0" text-anchor="start">Acionamentos</text><rect class="barra" x="16" y="38" width="408.0" height="16"/><text class="valor" x="432.0" y="52.0" text-anchor="start">190.841</text><text class="rotulo" x="16.0" y="82.0" text-anchor="start">Contatos</text><rect class="barra" x="16" y="90" width="97.0" height="16"/><text class="valor" x="121.0" y="104.0" text-anchor="start">45.389</text><text class="rotulo" x="16.0" y="134.0" text-anchor="start">Contato com a pessoa certa</text><rect class="barra" x="16" y="142" width="69.1" height="16"/><text class="valor" x="93.1" y="156.0" text-anchor="start">32.339</text><text class="rotulo" x="16.0" y="186.0" text-anchor="start">Promessas</text><rect class="barra" x="16" y="194" width="15.7" height="16"/><text class="valor" x="39.7" y="208.0" text-anchor="start">7.347</text><text class="rotulo" x="16.0" y="238.0" text-anchor="start">Acordos</text><rect class="barra destaque" x="16" y="246" width="9.8" height="16"/><text class="valor" x="33.8" y="260.0" text-anchor="start">4.589</text><text class="anotacao" x="16.0" y="298.0" text-anchor="start">4.589 acordos de 190.841 acionamentos</text></svg>
+    <svg class="grafico" viewBox="0 0 560 308" role="img" aria-label="Funil de cobrança"><title>Funil de cobrança</title><desc>Barras horizontais com a contagem de cada etapa do funil, de acionamentos a acordos.</desc><rect class="folha" x="0" y="0" width="560" height="308" fill="url(#mm)"/><text class="rotulo" x="16.0" y="30.0" text-anchor="start">Acionamentos</text><rect class="barra" x="16" y="38" width="408.0" height="16"/><text class="valor" x="432.0" y="52.0" text-anchor="start">190.841</text><text class="rotulo" x="16.0" y="82.0" text-anchor="start">Contatos</text><rect class="barra" x="16" y="90" width="97.0" height="16"/><text class="valor" x="121.0" y="104.0" text-anchor="start">45.389</text><text class="rotulo" x="16.0" y="134.0" text-anchor="start">Contato com a pessoa certa</text><rect class="barra" x="16" y="142" width="69.1" height="16"/><text class="valor" x="93.1" y="156.0" text-anchor="start">32.339</text><text class="rotulo" x="16.0" y="186.0" text-anchor="start">Promessas</text><rect class="barra" x="16" y="194" width="15.7" height="16"/><text class="valor" x="39.7" y="208.0" text-anchor="start">7.347</text><text class="rotulo" x="16.0" y="238.0" text-anchor="start">Acordos</text><rect class="barra destaque" x="16" y="246" width="9.8" height="16"/><text class="valor" x="33.8" y="260.0" text-anchor="start">4.589</text><text class="anotacao" x="16.0" y="298.0" text-anchor="start">4.589 acordos de 190.841 acionamentos</text></svg>
     <details>
       <summary>Ver os números do gráfico</summary>
       <div class="tabela-rolagem"><table><tbody><tr><th scope="row">Acionamentos</th><td>190.841</td></tr><tr><th scope="row">Contatos</th><td>45.389</td></tr><tr><th scope="row">Contato com a pessoa certa</th><td>32.339</td></tr><tr><th scope="row">Promessas</th><td>7.347</td></tr><tr><th scope="row">Acordos</th><td>4.589</td></tr></tbody></table></div>
     </details>
   </figure>
 </article>
-<article class="projeto" id="p2" aria-labelledby="titulo-p2">
+<article class="projeto" id="relatorio-gerencial-excel" aria-labelledby="titulo-relatorio-gerencial-excel">
   <div class="projeto-texto">
-    <p class="codigo">P2</p>
-    <h3 id="titulo-p2">Relatório gerencial automatizado em Excel</h3>
+    <h3 id="titulo-relatorio-gerencial-excel">Relatório Gerencial em Excel</h3>
     <p class="pergunta">Como fechar o mês em minutos quando cada arquivo chega de um jeito?</p>
     <p><span class="selo">Dados simulados</span> <span class="fonte">Distribuidora fictícia, calibrada contra demonstração pública do setor</span></p>
     <dl class="numeros"><div class="numero"><dt>12</dt><dd>fechamentos mensais conferidos contra a referência</dd></div><div class="numero"><dt>R$ 345.005</dt><dd>de resultado operacional realizado no ano</dd></div><div class="numero"><dt>3 de 12</dt><dd>meses abaixo do orçado</dd></div></dl>
     <p class="achado">O ano fechou 17,3% acima do orçado no resultado operacional.</p>
     <ul class="ferramentas" aria-label="Ferramentas"><li>Excel</li><li>Power Query</li><li>Power Pivot</li><li>Python</li></ul>
-    <p class="acoes"><a class="botao" href="https://camila-raimundo-p2.vercel.app">Site do P2</a> <a class="link" href="https://github.com/CamilaRaimundo/p2-relatorio-gerencial-excel">Código do P2 no GitHub</a></p>
+    <p class="acoes"><a class="botao" href="https://relatorio-gerencial-excel.vercel.app">Site do projeto</a> <a class="link" href="https://github.com/CamilaRaimundo/Relatorio-Gerencial-Excel">Código no GitHub</a></p>
   </div>
   <figure class="projeto-grafico">
-    <svg class="grafico" viewBox="0 0 560 260" role="img" aria-label="Resultado operacional do P2, realizado e orçado"><title>Resultado operacional do P2, realizado e orçado</title><desc>Duas linhas mensais: o resultado operacional orçado e o realizado.</desc><rect class="folha" x="0" y="0" width="560" height="260" fill="url(#mm)"/><line class="eixo" x1="120" y1="208" x2="448" y2="208"/><text class="rotulo" x="114.0" y="28.0" text-anchor="end">R$ 49.489</text><text class="rotulo" x="114.0" y="212.0" text-anchor="end">R$ 0</text><text class="rotulo" x="120.0" y="232.0" text-anchor="start">2025-01</text><text class="rotulo" x="448.0" y="232.0" text-anchor="end">2025-12</text><polyline class="linha" points="120.0,126.4 149.8,133.6 179.6,115.3 209.5,112.2 239.3,79.8 269.1,61.4 298.9,93.9 328.7,127.4 358.5,138.2 388.4,193.5 418.2,147.1 448.0,73.3"/><text class="legenda" x="456.0" y="77.3" text-anchor="start">orçado</text><polyline class="linha destaque" points="120.0,132.6 149.8,157.1 179.6,113.0 209.5,73.0 239.3,107.8 269.1,40.9 298.9,57.1 328.7,123.7 358.5,115.6 388.4,153.7 418.2,114.7 448.0,24.0"/><text class="legenda" x="456.0" y="28.0" text-anchor="start">realizado</text></svg>
+    <svg class="grafico" viewBox="0 0 560 260" role="img" aria-label="Resultado operacional, realizado e orçado"><title>Resultado operacional, realizado e orçado</title><desc>Duas linhas mensais: o resultado operacional orçado e o realizado.</desc><rect class="folha" x="0" y="0" width="560" height="260" fill="url(#mm)"/><line class="eixo" x1="120" y1="208" x2="448" y2="208"/><text class="rotulo" x="114.0" y="28.0" text-anchor="end">R$ 49.489</text><text class="rotulo" x="114.0" y="212.0" text-anchor="end">R$ 0</text><text class="rotulo" x="120.0" y="232.0" text-anchor="start">2025-01</text><text class="rotulo" x="448.0" y="232.0" text-anchor="end">2025-12</text><polyline class="linha" points="120.0,126.4 149.8,133.6 179.6,115.3 209.5,112.2 239.3,79.8 269.1,61.4 298.9,93.9 328.7,127.4 358.5,138.2 388.4,193.5 418.2,147.1 448.0,73.3"/><text class="legenda" x="456.0" y="77.3" text-anchor="start">orçado</text><polyline class="linha destaque" points="120.0,132.6 149.8,157.1 179.6,113.0 209.5,73.0 239.3,107.8 269.1,40.9 298.9,57.1 328.7,123.7 358.5,115.6 388.4,153.7 418.2,114.7 448.0,24.0"/><text class="legenda" x="456.0" y="28.0" text-anchor="start">realizado</text></svg>
     <details>
       <summary>Ver os números do gráfico</summary>
       <div class="tabela-rolagem"><table><tbody><tr><th scope="row">2025-01</th><td>R$ 20.269 realizado, R$ 21.942 orçado</td></tr><tr><th scope="row">2025-02</th><td>R$ 13.688 realizado, R$ 20.007 orçado</td></tr><tr><th scope="row">2025-03</th><td>R$ 25.550 realizado, R$ 24.940 orçado</td></tr><tr><th scope="row">2025-04</th><td>R$ 36.312 realizado, R$ 25.775 orçado</td></tr><tr><th scope="row">2025-05</th><td>R$ 26.945 realizado, R$ 34.490 orçado</td></tr><tr><th scope="row">2025-06</th><td>R$ 44.951 realizado, R$ 39.428 orçado</td></tr><tr><th scope="row">2025-07</th><td>R$ 40.580 realizado, R$ 30.688 orçado</td></tr><tr><th scope="row">2025-08</th><td>R$ 22.677 realizado, R$ 21.670 orçado</td></tr><tr><th scope="row">2025-09</th><td>R$ 24.859 realizado, R$ 18.770 orçado</td></tr><tr><th scope="row">2025-10</th><td>R$ 14.591 realizado, R$ 3.893 orçado</td></tr><tr><th scope="row">2025-11</th><td>R$ 25.095 realizado, R$ 16.391 orçado</td></tr><tr><th scope="row">2025-12</th><td>R$ 49.489 realizado, R$ 36.239 orçado</td></tr></tbody></table></div>
     </details>
   </figure>
 </article>
-<article class="projeto" id="p3" aria-labelledby="titulo-p3">
+<article class="projeto" id="sql-analitico-ecommerce" aria-labelledby="titulo-sql-analitico-ecommerce">
   <div class="projeto-texto">
-    <p class="codigo">P3</p>
-    <h3 id="titulo-p3">SQL analítico sobre o e-commerce da Olist</h3>
+    <h3 id="titulo-sql-analitico-ecommerce">SQL Analítico em E-commerce</h3>
     <p class="pergunta">O que o SQL responde sobre vendas, entrega e recompra, e quando índice ajuda?</p>
     <p><span class="selo">Dados simulados</span> <span class="fonte">Esquema e proporções do dataset público da Olist (CC BY-NC-SA 4.0)</span></p>
     <dl class="numeros"><div class="numero"><dt>25</dt><dd>consultas, do básico a janela e coorte</dd></div><div class="numero"><dt>25,2x</dt><dd>mais rápida com índice na melhor consulta pontual</dd></div><div class="numero"><dt>±3,2%</dt><dd>de diferença nas 12 consultas de agregação: índice não ajuda nelas</dd></div></dl>
     <p class="achado">Índice serve para achar pouca coisa num monte de dado; para somar tudo, não adianta.</p>
     <ul class="ferramentas" aria-label="Ferramentas"><li>PostgreSQL</li><li>DuckDB</li><li>EXPLAIN ANALYZE</li><li>índice</li></ul>
-    <p class="acoes"><a class="botao" href="https://camila-raimundo-p3.vercel.app">Site do P3</a> <a class="link" href="https://github.com/CamilaRaimundo/p3-sql-analitico-ecommerce">Código do P3 no GitHub</a></p>
+    <p class="acoes"><a class="botao" href="https://sql-analitico-ecommerce.vercel.app">Site do projeto</a> <a class="link" href="https://github.com/CamilaRaimundo/SQL-Analitico-Ecommerce">Código no GitHub</a></p>
   </div>
   <figure class="projeto-grafico">
-    <svg class="grafico" viewBox="0 0 560 256" role="img" aria-label="Ganho com índice nas consultas pontuais do P3"><title>Ganho com índice nas consultas pontuais do P3</title><desc>Barras com quantas vezes cada consulta pontual ficou mais rápida com índice.</desc><rect class="folha" x="0" y="0" width="560" height="256" fill="url(#mm)"/><text class="rotulo" x="16.0" y="30.0" text-anchor="start">avaliações com nota 1</text><rect class="barra" x="16" y="38" width="42.1" height="16"/><text class="valor" x="66.1" y="52.0" text-anchor="start">2,6x</text><text class="rotulo" x="16.0" y="82.0" text-anchor="start">buscar um pedido pelo cliente</text><rect class="barra" x="16" y="90" width="163.5" height="16"/><text class="valor" x="187.5" y="104.0" text-anchor="start">10,1x</text><text class="rotulo" x="16.0" y="134.0" text-anchor="start">itens de um produto</text><rect class="barra" x="16" y="142" width="299.5" height="16"/><text class="valor" x="323.5" y="156.0" text-anchor="start">18,5x</text><text class="rotulo" x="16.0" y="186.0" text-anchor="start">todos os pedidos de uma pessoa</text><rect class="barra destaque" x="16" y="194" width="408.0" height="16"/><text class="valor" x="432.0" y="208.0" text-anchor="start">25,2x</text><text class="anotacao" x="16.0" y="246.0" text-anchor="start">de 12,78 ms para 0,51 ms</text></svg>
+    <svg class="grafico" viewBox="0 0 560 256" role="img" aria-label="Ganho com índice nas consultas pontuais"><title>Ganho com índice nas consultas pontuais</title><desc>Barras com quantas vezes cada consulta pontual ficou mais rápida com índice.</desc><rect class="folha" x="0" y="0" width="560" height="256" fill="url(#mm)"/><text class="rotulo" x="16.0" y="30.0" text-anchor="start">avaliações com nota 1</text><rect class="barra" x="16" y="38" width="42.1" height="16"/><text class="valor" x="66.1" y="52.0" text-anchor="start">2,6x</text><text class="rotulo" x="16.0" y="82.0" text-anchor="start">buscar um pedido pelo cliente</text><rect class="barra" x="16" y="90" width="163.5" height="16"/><text class="valor" x="187.5" y="104.0" text-anchor="start">10,1x</text><text class="rotulo" x="16.0" y="134.0" text-anchor="start">itens de um produto</text><rect class="barra" x="16" y="142" width="299.5" height="16"/><text class="valor" x="323.5" y="156.0" text-anchor="start">18,5x</text><text class="rotulo" x="16.0" y="186.0" text-anchor="start">todos os pedidos de uma pessoa</text><rect class="barra destaque" x="16" y="194" width="408.0" height="16"/><text class="valor" x="432.0" y="208.0" text-anchor="start">25,2x</text><text class="anotacao" x="16.0" y="246.0" text-anchor="start">de 12,78 ms para 0,51 ms</text></svg>
     <details>
       <summary>Ver os números do gráfico</summary>
       <div class="tabela-rolagem"><table><tbody><tr><th scope="row">avaliações com nota 1</th><td>5,49 ms para 2,10 ms</td></tr><tr><th scope="row">buscar um pedido pelo cliente</th><td>5,71 ms para 0,57 ms</td></tr><tr><th scope="row">itens de um produto</th><td>8,70 ms para 0,47 ms</td></tr><tr><th scope="row">todos os pedidos de uma pessoa</th><td>12,78 ms para 0,51 ms</td></tr></tbody></table></div>
     </details>
   </figure>
 </article>
-<article class="projeto" id="p4" aria-labelledby="titulo-p4">
+<article class="projeto" id="analytics-engineering-dbt" aria-labelledby="titulo-analytics-engineering-dbt">
   <div class="projeto-texto">
-    <p class="codigo">P4</p>
-    <h3 id="titulo-p4">Analytics engineering com dbt</h3>
+    <h3 id="titulo-analytics-engineering-dbt">Analytics Engineering com dbt</h3>
     <p class="pergunta">Como transformar SQL num warehouse que outra pessoa consegue manter e confiar?</p>
-    <p><span class="selo">Dados simulados</span> <span class="fonte">Base em escala do P3, no esquema da Olist</span></p>
+    <p><span class="selo">Dados simulados</span> <span class="fonte">Base em escala do SQL Analítico, no esquema da Olist</span></p>
     <dl class="numeros"><div class="numero"><dt>20.000</dt><dd>pedidos na fato, com contrato de tipos</dd></div><div class="numero"><dt>3,0%</dt><dd>de recompra, contando a pessoa e não o cadastro</dd></div><div class="numero"><dt>9,2%</dt><dd>dos pedidos entregues com atraso</dd></div></dl>
     <p class="achado">Agregar antes de juntar: sem isso a receita sai inflada e nenhum erro aparece.</p>
     <ul class="ferramentas" aria-label="Ferramentas"><li>dbt</li><li>DuckDB</li><li>SCD2</li><li>testes de dado</li></ul>
-    <p class="acoes"><a class="botao" href="https://camila-raimundo-p4.vercel.app">Site do P4</a> <a class="link" href="https://github.com/CamilaRaimundo/p4-analytics-engineering-dbt">Código do P4 no GitHub</a></p>
+    <p class="acoes"><a class="botao" href="https://analytics-engineering-dbt.vercel.app">Site do projeto</a> <a class="link" href="https://github.com/CamilaRaimundo/Analytics-Engineering-dbt">Código no GitHub</a></p>
   </div>
   <figure class="projeto-grafico">
-    <svg class="grafico" viewBox="0 0 560 260" role="img" aria-label="Receita mensal do mart financeiro do P4"><title>Receita mensal do mart financeiro do P4</title><desc>Linha com a receita de cada mês no mart financeiro.</desc><rect class="folha" x="0" y="0" width="560" height="260" fill="url(#mm)"/><line class="eixo" x1="120" y1="208" x2="448" y2="208"/><text class="rotulo" x="114.0" y="28.0" text-anchor="end">R$ 212.125</text><text class="rotulo" x="114.0" y="212.0" text-anchor="end">R$ 0</text><text class="rotulo" x="120.0" y="232.0" text-anchor="start">2017-01</text><text class="rotulo" x="448.0" y="232.0" text-anchor="end">2018-12</text><polyline class="linha destaque" points="120.0,36.9 134.3,50.5 148.5,44.0 162.8,51.1 177.0,42.5 191.3,24.0 205.6,45.2 219.8,28.4 234.1,53.5 248.3,32.0 262.6,37.3 276.9,49.9 291.1,25.4 305.4,56.1 319.7,28.3 333.9,42.1 348.2,39.6 362.4,40.9 376.7,37.6 391.0,25.6 405.2,52.5 419.5,34.1 433.7,49.4 448.0,33.6"/><text class="legenda" x="456.0" y="37.6" text-anchor="start">receita</text><text class="anotacao" x="16.0" y="254.0" text-anchor="start">R$ 4.647.648 em 24 meses</text></svg>
+    <svg class="grafico" viewBox="0 0 560 260" role="img" aria-label="Receita mensal do mart financeiro"><title>Receita mensal do mart financeiro</title><desc>Linha com a receita de cada mês no mart financeiro.</desc><rect class="folha" x="0" y="0" width="560" height="260" fill="url(#mm)"/><line class="eixo" x1="120" y1="208" x2="448" y2="208"/><text class="rotulo" x="114.0" y="28.0" text-anchor="end">R$ 212.125</text><text class="rotulo" x="114.0" y="212.0" text-anchor="end">R$ 0</text><text class="rotulo" x="120.0" y="232.0" text-anchor="start">2017-01</text><text class="rotulo" x="448.0" y="232.0" text-anchor="end">2018-12</text><polyline class="linha destaque" points="120.0,36.9 134.3,50.5 148.5,44.0 162.8,51.1 177.0,42.5 191.3,24.0 205.6,45.2 219.8,28.4 234.1,53.5 248.3,32.0 262.6,37.3 276.9,49.9 291.1,25.4 305.4,56.1 319.7,28.3 333.9,42.1 348.2,39.6 362.4,40.9 376.7,37.6 391.0,25.6 405.2,52.5 419.5,34.1 433.7,49.4 448.0,33.6"/><text class="legenda" x="456.0" y="37.6" text-anchor="start">receita</text><text class="anotacao" x="16.0" y="254.0" text-anchor="start">R$ 4.647.648 em 24 meses</text></svg>
     <details>
       <summary>Ver os números do gráfico</summary>
       <div class="tabela-rolagem"><table><tbody><tr><th scope="row">2017-01</th><td>R$ 197.306</td></tr><tr><th scope="row">2017-02</th><td>R$ 181.547</td></tr><tr><th scope="row">2017-03</th><td>R$ 189.064</td></tr><tr><th scope="row">2017-04</th><td>R$ 180.855</td></tr><tr><th scope="row">2017-05</th><td>R$ 190.778</td></tr><tr><th scope="row">2017-06</th><td>R$ 212.125</td></tr><tr><th scope="row">2017-07</th><td>R$ 187.670</td></tr><tr><th scope="row">2017-08</th><td>R$ 207.029</td></tr><tr><th scope="row">2017-09</th><td>R$ 178.159</td></tr><tr><th scope="row">2017-10</th><td>R$ 202.852</td></tr><tr><th scope="row">2017-11</th><td>R$ 196.811</td></tr><tr><th scope="row">2017-12</th><td>R$ 182.260</td></tr><tr><th scope="row">2018-01</th><td>R$ 210.559</td></tr><tr><th scope="row">2018-02</th><td>R$ 175.073</td></tr><tr><th scope="row">2018-03</th><td>R$ 207.183</td></tr><tr><th scope="row">2018-04</th><td>R$ 191.216</td></tr><tr><th scope="row">2018-05</th><td>R$ 194.115</td></tr><tr><th scope="row">2018-06</th><td>R$ 192.635</td></tr><tr><th scope="row">2018-07</th><td>R$ 196.495</td></tr><tr><th scope="row">2018-08</th><td>R$ 210.280</td></tr><tr><th scope="row">2018-09</th><td>R$ 179.288</td></tr><tr><th scope="row">2018-10</th><td>R$ 200.456</td></tr><tr><th scope="row">2018-11</th><td>R$ 182.861</td></tr><tr><th scope="row">2018-12</th><td>R$ 201.031</td></tr></tbody></table></div>
     </details>
   </figure>
 </article>
-<article class="projeto" id="p9" aria-labelledby="titulo-p9">
+<article class="projeto" id="orquestracao-com-dagster" aria-labelledby="titulo-orquestracao-com-dagster">
   <div class="projeto-texto">
-    <p class="codigo">P9</p>
-    <h3 id="titulo-p9">Orquestração dos pipelines com Dagster</h3>
+    <h3 id="titulo-orquestracao-com-dagster">Orquestração com Dagster</h3>
     <p class="pergunta">Quem roda o quê, em que ordem, e o que acontece quando o dado de origem vem ruim?</p>
-    <p><span class="selo">Dados simulados</span> <span class="fonte">Bases do P1 e do P3, os mesmos pipelines do P1, P4 e P5</span></p>
+    <p><span class="selo">Dados simulados</span> <span class="fonte">Os mesmos pipelines do MIS de Recuperação de Crédito, do Analytics Engineering e da Propensão a Pagamento</span></p>
     <dl class="numeros"><div class="numero"><dt>225.519</dt><dd>linhas lidas na carteira por execução</dd></div><div class="numero"><dt>1,0%</dt><dd>rejeitadas, contra o limite de 5%</dd></div><div class="numero"><dt>92</dt><dd>nós do dbt construídos e testados sem aviso</dd></div></dl>
     <p class="achado">Com o limite de rejeição zerado, a checagem reprova e o modelo não roda; o warehouse, que não depende da carteira, segue.</p>
     <ul class="ferramentas" aria-label="Ferramentas"><li>Dagster</li><li>asset check</li><li>FreshnessPolicy</li><li>RetryPolicy</li><li>dbt</li></ul>
-    <p class="acoes"><a class="botao" href="https://camila-raimundo-p9.vercel.app">Site do P9</a> <a class="link" href="https://github.com/CamilaRaimundo/p9-orquestracao-dagster">Código do P9 no GitHub</a></p>
+    <p class="acoes"><a class="botao" href="https://orquestracao-com-dagster.vercel.app">Site do projeto</a> <a class="link" href="https://github.com/CamilaRaimundo/Orquestracao-com-Dagster">Código no GitHub</a></p>
   </div>
   <figure class="projeto-grafico">
-    <svg class="grafico" viewBox="0 0 560 204" role="img" aria-label="Assets produzidos com o limite de rejeição zerado, P9"><title>Assets produzidos com o limite de rejeição zerado, P9</title><desc>Barras dos três assets na execução com a checagem reprovando: carteira e warehouse produzidos, modelo bloqueado.</desc><rect class="folha" x="0" y="0" width="560" height="204" fill="url(#mm)"/><text class="rotulo" x="16.0" y="30.0" text-anchor="start">Carteira (P1)</text><rect class="barra" x="16" y="38" width="408.0" height="16"/><text class="valor" x="432.0" y="52.0" text-anchor="start">produzido</text><text class="rotulo" x="16.0" y="82.0" text-anchor="start">Modelo (P5)</text><rect class="barra destaque" x="16" y="90" width="1.0" height="16"/><text class="valor" x="25.0" y="104.0" text-anchor="start">bloqueado pela checagem</text><text class="rotulo" x="16.0" y="134.0" text-anchor="start">Warehouse (P4)</text><rect class="barra" x="16" y="142" width="408.0" height="16"/><text class="valor" x="432.0" y="156.0" text-anchor="start">produzido</text><text class="anotacao" x="16.0" y="194.0" text-anchor="start">na execução normal, os três; modelo com AUC 0,931</text></svg>
+    <svg class="grafico" viewBox="0 0 560 204" role="img" aria-label="Assets produzidos com o limite de rejeição zerado"><title>Assets produzidos com o limite de rejeição zerado</title><desc>Barras dos três assets na execução com a checagem reprovando: carteira e warehouse produzidos, modelo bloqueado.</desc><rect class="folha" x="0" y="0" width="560" height="204" fill="url(#mm)"/><text class="rotulo" x="16.0" y="30.0" text-anchor="start">Carteira de cobrança</text><rect class="barra" x="16" y="38" width="408.0" height="16"/><text class="valor" x="432.0" y="52.0" text-anchor="start">produzido</text><text class="rotulo" x="16.0" y="82.0" text-anchor="start">Modelo de propensão</text><rect class="barra destaque" x="16" y="90" width="1.0" height="16"/><text class="valor" x="25.0" y="104.0" text-anchor="start">bloqueado pela checagem</text><text class="rotulo" x="16.0" y="134.0" text-anchor="start">Warehouse do e-commerce</text><rect class="barra" x="16" y="142" width="408.0" height="16"/><text class="valor" x="432.0" y="156.0" text-anchor="start">produzido</text><text class="anotacao" x="16.0" y="194.0" text-anchor="start">na execução normal, os três; modelo com AUC 0,931</text></svg>
     <details>
       <summary>Ver os números do gráfico</summary>
       <div class="tabela-rolagem"><table><tbody><tr><th scope="row">dbt_sem_aviso</th><td>passou</td></tr><tr><th scope="row">modelo_supera_a_regra</th><td>passou</td></tr><tr><th scope="row">rejeicao_dentro_do_limite</th><td>passou</td></tr><tr><th scope="row">modelo com limite zerado</th><td>não rodou</td></tr></tbody></table></div>
     </details>
   </figure>
 </article>
-<article class="projeto" id="p11" aria-labelledby="titulo-p11">
+<article class="projeto" id="robo-de-conciliacao" aria-labelledby="titulo-robo-de-conciliacao">
   <div class="projeto-texto">
-    <p class="codigo">P11</p>
-    <h3 id="titulo-p11">Robô de conciliação de pagamentos (RPA)</h3>
+    <h3 id="titulo-robo-de-conciliacao">Robô de Conciliação (RPA)</h3>
     <p class="pergunta">Como baixar 2 mil pagamentos num portal instável sem baixar nenhum duas vezes?</p>
     <p><span class="selo">Dados simulados</span> <span class="fonte">Lote e portal legado simulados, com falha aleatória</span></p>
     <dl class="numeros"><div class="numero"><dt>2.000</dt><dd>itens com o portal falhando 10% das vezes</dd></div><div class="numero"><dt>0</dt><dd>itens perdidos por erro de sistema</dd></div><div class="numero"><dt>157</dt><dd>separados para uma pessoa analisar, com o motivo</dd></div></dl>
     <p class="achado">A conciliação no fim confere o portal contra a fila: cada baixa feita aparece uma vez.</p>
     <ul class="ferramentas" aria-label="Ferramentas"><li>Python</li><li>REFramework</li><li>fila com SQLite</li><li>httpx</li><li>idempotência</li></ul>
-    <p class="acoes"><a class="botao" href="https://camila-raimundo-p11.vercel.app">Site do P11</a> <a class="link" href="https://github.com/CamilaRaimundo/p11-robo-conciliacao">Código do P11 no GitHub</a></p>
+    <p class="acoes"><a class="botao" href="https://robo-de-conciliacao.vercel.app">Site do projeto</a> <a class="link" href="https://github.com/CamilaRaimundo/Robo-de-Conciliacao">Código no GitHub</a></p>
   </div>
   <figure class="projeto-grafico">
-    <svg class="grafico" viewBox="0 0 560 256" role="img" aria-label="Destino de cada item do lote, P11"><title>Destino de cada item do lote, P11</title><desc>Barras com a quantidade de itens baixados, separados por valor divergente ou boleto inexistente, e perdidos por erro de sistema.</desc><rect class="folha" x="0" y="0" width="560" height="256" fill="url(#mm)"/><text class="rotulo" x="16.0" y="30.0" text-anchor="start">Baixados no portal</text><rect class="barra" x="16" y="38" width="408.0" height="16"/><text class="valor" x="432.0" y="52.0" text-anchor="start">1.843</text><text class="rotulo" x="16.0" y="82.0" text-anchor="start">Valor divergente</text><rect class="barra destaque" x="16" y="90" width="20.4" height="16"/><text class="valor" x="44.4" y="104.0" text-anchor="start">92</text><text class="rotulo" x="16.0" y="134.0" text-anchor="start">Boleto inexistente</text><rect class="barra destaque" x="16" y="142" width="14.4" height="16"/><text class="valor" x="38.4" y="156.0" text-anchor="start">65</text><text class="rotulo" x="16.0" y="186.0" text-anchor="start">Erro de sistema sem resolver</text><rect class="barra" x="16" y="194" width="1.0" height="16"/><text class="valor" x="25.0" y="208.0" text-anchor="start">0</text><text class="anotacao" x="16.0" y="246.0" text-anchor="start">1.843 baixas no portal, 1.843 na fila</text></svg>
+    <svg class="grafico" viewBox="0 0 560 256" role="img" aria-label="Destino de cada item do lote"><title>Destino de cada item do lote</title><desc>Barras com a quantidade de itens baixados, separados por valor divergente ou boleto inexistente, e perdidos por erro de sistema.</desc><rect class="folha" x="0" y="0" width="560" height="256" fill="url(#mm)"/><text class="rotulo" x="16.0" y="30.0" text-anchor="start">Baixados no portal</text><rect class="barra" x="16" y="38" width="408.0" height="16"/><text class="valor" x="432.0" y="52.0" text-anchor="start">1.843</text><text class="rotulo" x="16.0" y="82.0" text-anchor="start">Valor divergente</text><rect class="barra destaque" x="16" y="90" width="20.4" height="16"/><text class="valor" x="44.4" y="104.0" text-anchor="start">92</text><text class="rotulo" x="16.0" y="134.0" text-anchor="start">Boleto inexistente</text><rect class="barra destaque" x="16" y="142" width="14.4" height="16"/><text class="valor" x="38.4" y="156.0" text-anchor="start">65</text><text class="rotulo" x="16.0" y="186.0" text-anchor="start">Erro de sistema sem resolver</text><rect class="barra" x="16" y="194" width="1.0" height="16"/><text class="valor" x="25.0" y="208.0" text-anchor="start">0</text><text class="anotacao" x="16.0" y="246.0" text-anchor="start">1.843 baixas no portal, 1.843 na fila</text></svg>
     <details>
       <summary>Ver os números do gráfico</summary>
       <div class="tabela-rolagem"><table><tbody><tr><th scope="row">Baixados no portal</th><td>1.843</td></tr><tr><th scope="row">Valor divergente</th><td>92</td></tr><tr><th scope="row">Boleto inexistente</th><td>65</td></tr><tr><th scope="row">Erro de sistema sem resolver</th><td>0</td></tr></tbody></table></div>
@@ -145,97 +139,92 @@
 </article>
   </section>
   <section class="faixa" aria-labelledby="trilha-ciencia">
-    <h2 id="trilha-ciencia">Trilha de ciência de dados</h2>
+    <h2 id="trilha-ciencia">Ciência de dados</h2>
     
-<article class="projeto" id="p5" aria-labelledby="titulo-p5">
+<article class="projeto" id="propensao-a-pagamento" aria-labelledby="titulo-propensao-a-pagamento">
   <div class="projeto-texto">
-    <p class="codigo">P5</p>
-    <h3 id="titulo-p5">Propensão a pagamento, do dado ao serviço</h3>
+    <h3 id="titulo-propensao-a-pagamento">Propensão a Pagamento</h3>
     <p class="pergunta">Quem tem mais chance de pagar nos próximos 30 dias, e o modelo ganha da regra que já existe?</p>
-    <p><span class="selo">Dados simulados</span> <span class="fonte">Carteira do P1, montada no ponto do tempo</span></p>
+    <p><span class="selo">Dados simulados</span> <span class="fonte">Carteira do MIS de Recuperação de Crédito, montada no ponto do tempo</span></p>
     <dl class="numeros"><div class="numero"><dt>0,931</dt><dd>de AUC, contra 0,872 da regra</dd></div><div class="numero"><dt>89,0%</dt><dd>de quem paga está nos 30% de maior score</dd></div><div class="numero"><dt>0,608</dt><dd>de AUC sem acordo em andamento: onde o modelo ajuda pouco</dd></div></dl>
     <p class="achado">Ganho de 0,059 de AUC sobre a regra, com intervalo de 0,053 a 0,065.</p>
     <ul class="ferramentas" aria-label="Ferramentas"><li>LightGBM</li><li>scikit-learn</li><li>MLflow</li><li>FastAPI</li><li>PSI</li><li>AWS (OpenTofu)</li></ul>
-    <p class="acoes"><a class="botao" href="https://camila-raimundo-p5.vercel.app">Site do P5</a> <a class="link" href="https://github.com/CamilaRaimundo/p5-propensao-pagamento">Código do P5 no GitHub</a></p>
+    <p class="acoes"><a class="botao" href="https://propensao-a-pagamento.vercel.app">Site do projeto</a> <a class="link" href="https://github.com/CamilaRaimundo/Propensao-a-Pagamento">Código no GitHub</a></p>
   </div>
   <figure class="projeto-grafico">
-    <svg class="grafico" viewBox="0 0 560 240" role="img" aria-label="AUC de cada candidato no período de teste do P5"><title>AUC de cada candidato no período de teste do P5</title><desc>Pontos num eixo de 0,5 a 1,0 com o AUC da regra, da logística e do LightGBM.</desc><rect class="folha" x="0" y="0" width="560" height="240" fill="url(#mm)"/><line class="referencia" x1="24.0" y1="28" x2="24.0" y2="232"/><text class="rotulo" x="30.0" y="22.0" text-anchor="start">acaso</text><text class="rotulo" x="16.0" y="50.0" text-anchor="start">Regra da operação: 0,872</text><circle class="ponto" cx="405.3" cy="76" r="7"/><text class="rotulo" x="16.0" y="114.0" text-anchor="start">Regressão logística: 0,918</text><circle class="ponto" cx="452.3" cy="140" r="7"/><text class="rotulo" x="16.0" y="178.0" text-anchor="start">LightGBM: 0,931</text><circle class="ponto destaque" cx="465.9" cy="204" r="7"/></svg>
+    <svg class="grafico" viewBox="0 0 560 240" role="img" aria-label="AUC de cada candidato no período de teste"><title>AUC de cada candidato no período de teste</title><desc>Pontos num eixo de 0,5 a 1,0 com o AUC da regra, da logística e do LightGBM.</desc><rect class="folha" x="0" y="0" width="560" height="240" fill="url(#mm)"/><line class="referencia" x1="24.0" y1="28" x2="24.0" y2="232"/><text class="rotulo" x="30.0" y="22.0" text-anchor="start">acaso</text><text class="rotulo" x="16.0" y="50.0" text-anchor="start">Regra da operação: 0,872</text><circle class="ponto" cx="405.3" cy="76" r="7"/><text class="rotulo" x="16.0" y="114.0" text-anchor="start">Regressão logística: 0,918</text><circle class="ponto" cx="452.3" cy="140" r="7"/><text class="rotulo" x="16.0" y="178.0" text-anchor="start">LightGBM: 0,931</text><circle class="ponto destaque" cx="465.9" cy="204" r="7"/></svg>
     <details>
       <summary>Ver os números do gráfico</summary>
       <div class="tabela-rolagem"><table><tbody><tr><th scope="row">Regra da operação</th><td>AUC 0,872; sem acordo 0,512</td></tr><tr><th scope="row">Regressão logística</th><td>AUC 0,918; sem acordo 0,587</td></tr><tr><th scope="row">LightGBM</th><td>AUC 0,931; sem acordo 0,608</td></tr></tbody></table></div>
     </details>
   </figure>
 </article>
-<article class="projeto" id="p6" aria-labelledby="titulo-p6">
+<article class="projeto" id="teste-ab-de-mensagens" aria-labelledby="titulo-teste-ab-de-mensagens">
   <div class="projeto-texto">
-    <p class="codigo">P6</p>
-    <h3 id="titulo-p6">Teste A/B de mensagens de cobrança</h3>
+    <h3 id="titulo-teste-ab-de-mensagens">Teste A/B de Mensagens</h3>
     <p class="pergunta">Qual mensagem faz mais gente pagar, e como saber que o resultado não é sorte?</p>
     <p><span class="selo">Dados simulados</span> <span class="fonte">Experimento simulado com efeito verdadeiro conhecido</span></p>
     <dl class="numeros"><div class="numero"><dt>+2,55 pp</dt><dd>de pagamento em 7 dias com valor e link</dd></div><div class="numero"><dt>25,3%</dt><dd>de falso positivo olhando o resultado todo dia</dd></div><div class="numero"><dt>5,2%</dt><dd>olhando só no dia planejado</dd></div></dl>
     <p class="achado">SRM antes do resultado, Holm na decisão e o segmento como hipótese, nunca como decisão.</p>
     <ul class="ferramentas" aria-label="Ferramentas"><li>SciPy</li><li>SRM</li><li>CUPED</li><li>Holm</li><li>Benjamini-Hochberg</li></ul>
-    <p class="acoes"><a class="botao" href="https://camila-raimundo-p6.vercel.app">Site do P6</a> <a class="link" href="https://github.com/CamilaRaimundo/p6-teste-ab-mensagens">Código do P6 no GitHub</a></p>
+    <p class="acoes"><a class="botao" href="https://teste-ab-de-mensagens.vercel.app">Site do projeto</a> <a class="link" href="https://github.com/CamilaRaimundo/Teste-AB-de-Mensagens">Código no GitHub</a></p>
   </div>
   <figure class="projeto-grafico">
-    <svg class="grafico" viewBox="0 0 560 204" role="img" aria-label="Efeito de cada mensagem no P6, com intervalo de 95%"><title>Efeito de cada mensagem no P6, com intervalo de 95%</title><desc>Pontos com intervalo da diferença de pagamento em 7 dias contra o controle; a linha marca o zero.</desc><rect class="folha" x="0" y="0" width="560" height="204" fill="url(#mm)"/><line class="referencia" x1="280.0" y1="28" x2="280.0" y2="168"/><text class="rotulo" x="286.0" y="22.0" text-anchor="start">sem efeito</text><text class="rotulo" x="16.0" y="50.0" text-anchor="start">Lembrete curto: +0,29 pp</text><line class="intervalo" x1="260.6" y1="76" x2="335.4" y2="76"/><circle class="ponto" cx="298.0" cy="76" r="7"/><text class="rotulo" x="16.0" y="114.0" text-anchor="start">Valor e link: +2,55 pp</text><line class="intervalo destaque" x1="396.8" y1="140" x2="474.8" y2="140"/><circle class="ponto destaque" cx="435.8" cy="140" r="7"/><text class="anotacao" x="16.0" y="194.0" text-anchor="start">pontos percentuais contra o controle</text></svg>
+    <svg class="grafico" viewBox="0 0 560 204" role="img" aria-label="Efeito de cada mensagem, com intervalo de 95%"><title>Efeito de cada mensagem, com intervalo de 95%</title><desc>Pontos com intervalo da diferença de pagamento em 7 dias contra o controle; a linha marca o zero.</desc><rect class="folha" x="0" y="0" width="560" height="204" fill="url(#mm)"/><line class="referencia" x1="280.0" y1="28" x2="280.0" y2="168"/><text class="rotulo" x="286.0" y="22.0" text-anchor="start">sem efeito</text><text class="rotulo" x="16.0" y="50.0" text-anchor="start">Lembrete curto: +0,29 pp</text><line class="intervalo" x1="260.6" y1="76" x2="335.4" y2="76"/><circle class="ponto" cx="298.0" cy="76" r="7"/><text class="rotulo" x="16.0" y="114.0" text-anchor="start">Valor e link: +2,55 pp</text><line class="intervalo destaque" x1="396.8" y1="140" x2="474.8" y2="140"/><circle class="ponto destaque" cx="435.8" cy="140" r="7"/><text class="anotacao" x="16.0" y="194.0" text-anchor="start">pontos percentuais contra o controle</text></svg>
     <details>
       <summary>Ver os números do gráfico</summary>
       <div class="tabela-rolagem"><table><tbody><tr><th scope="row">Lembrete curto</th><td>+0,29 pp, de −0,32 pp a +0,91 pp</td></tr><tr><th scope="row">Valor e link</th><td>+2,55 pp, de +1,91 pp a +3,19 pp</td></tr></tbody></table></div>
     </details>
   </figure>
 </article>
-<article class="projeto" id="p7" aria-labelledby="titulo-p7">
+<article class="projeto" id="previsao-energia-solar" aria-labelledby="titulo-previsao-energia-solar">
   <div class="projeto-texto">
-    <p class="codigo">P7</p>
-    <h3 id="titulo-p7">Energia solar no Nordeste: previsão, corte e falha</h3>
+    <h3 id="titulo-previsao-energia-solar">Previsão de Energia Solar no Nordeste</h3>
     <p class="pergunta">Quanto da energia solar possível a rede deixou de usar, e dá para prever o dia seguinte?</p>
     <p><span class="selo reais">Dados reais</span> <span class="fonte">ONS, Dados Abertos, restrição por constrained-off fotovoltaico (CC BY)</span></p>
     <dl class="numeros"><div class="numero"><dt>27,0%</dt><dd>da energia solar possível foi cortada em 22 meses</dd></div><div class="numero"><dt>1.843</dt><dd>alertas que só apareceriam pela geração medida: corte da rede, não falha</dd></div><div class="numero"><dt>5,1%</dt><dd>de ganho sobre a persistência, sem previsão do tempo</dd></div></dl>
     <p class="achado">O pior mês foi 2025-08, com 39,0% cortado.</p>
     <ul class="ferramentas" aria-label="Ferramentas"><li>dado aberto do ONS</li><li>LightGBM</li><li>backtest</li><li>pandas</li></ul>
-    <p class="acoes"><a class="botao" href="https://camila-raimundo-p7.vercel.app">Site do P7</a> <a class="link" href="https://github.com/CamilaRaimundo/p7-previsao-energia-solar">Código do P7 no GitHub</a></p>
+    <p class="acoes"><a class="botao" href="https://previsao-energia-solar.vercel.app">Site do projeto</a> <a class="link" href="https://github.com/CamilaRaimundo/Previsao-Energia-Solar">Código no GitHub</a></p>
   </div>
   <figure class="projeto-grafico">
-    <svg class="grafico" viewBox="0 0 560 244" role="img" aria-label="Fração da geração solar cortada por mês no Nordeste, P7"><title>Fração da geração solar cortada por mês no Nordeste, P7</title><desc>Colunas mensais com a fração da geração de referência que não foi realizada por corte.</desc><rect class="folha" x="0" y="0" width="560" height="244" fill="url(#mm)"/><line class="eixo" x1="72" y1="192" x2="544" y2="192"/><text class="rotulo" x="66.0" y="28.0" text-anchor="end">39%</text><text class="rotulo" x="66.0" y="196.0" text-anchor="end">0%</text><text class="rotulo" x="72.0" y="216.0" text-anchor="start">2025-01</text><text class="rotulo" x="544.0" y="216.0" text-anchor="end">2026-10</text><rect class="barra" x="74.0" y="130.5" width="17.5" height="61.5"/><rect class="barra" x="95.5" y="64.5" width="17.5" height="127.5"/><rect class="barra" x="116.9" y="130.1" width="17.5" height="61.9"/><rect class="barra" x="138.4" y="132.0" width="17.5" height="60.0"/><rect class="barra" x="159.8" y="72.9" width="17.5" height="119.1"/><rect class="barra" x="181.3" y="79.3" width="17.5" height="112.7"/><rect class="barra" x="202.7" y="45.0" width="17.5" height="147.0"/><rect class="barra destaque" x="224.2" y="24.0" width="17.5" height="168.0"/><rect class="barra" x="245.6" y="39.1" width="17.5" height="152.9"/><rect class="barra" x="267.1" y="32.9" width="17.5" height="159.1"/><rect class="barra" x="288.5" y="68.1" width="17.5" height="123.9"/><rect class="barra" x="310.0" y="120.8" width="17.5" height="71.2"/><rect class="barra" x="331.5" y="91.2" width="17.5" height="100.8"/><rect class="barra" x="352.9" y="149.2" width="17.5" height="42.8"/><rect class="barra" x="374.4" y="95.6" width="17.5" height="96.4"/><rect class="barra" x="395.8" y="78.7" width="17.5" height="113.3"/><rect class="barra" x="417.3" y="55.6" width="17.5" height="136.4"/><rect class="barra" x="438.7" y="87.0" width="17.5" height="105.0"/><rect class="barra" x="460.2" y="67.9" width="17.5" height="124.1"/><rect class="barra" x="481.6" y="47.8" width="17.5" height="144.2"/><rect class="barra" x="503.1" y="46.2" width="17.5" height="145.8"/><rect class="barra" x="524.5" y="69.2" width="17.5" height="122.8"/><text class="anotacao" x="16.0" y="240.0" text-anchor="start">pior mês: 2025-08, 39,0%</text></svg>
+    <svg class="grafico" viewBox="0 0 560 244" role="img" aria-label="Fração da geração solar cortada por mês no Nordeste"><title>Fração da geração solar cortada por mês no Nordeste</title><desc>Colunas mensais com a fração da geração de referência que não foi realizada por corte.</desc><rect class="folha" x="0" y="0" width="560" height="244" fill="url(#mm)"/><line class="eixo" x1="72" y1="192" x2="544" y2="192"/><text class="rotulo" x="66.0" y="28.0" text-anchor="end">39%</text><text class="rotulo" x="66.0" y="196.0" text-anchor="end">0%</text><text class="rotulo" x="72.0" y="216.0" text-anchor="start">2025-01</text><text class="rotulo" x="544.0" y="216.0" text-anchor="end">2026-10</text><rect class="barra" x="74.0" y="130.5" width="17.5" height="61.5"/><rect class="barra" x="95.5" y="64.5" width="17.5" height="127.5"/><rect class="barra" x="116.9" y="130.1" width="17.5" height="61.9"/><rect class="barra" x="138.4" y="132.0" width="17.5" height="60.0"/><rect class="barra" x="159.8" y="72.9" width="17.5" height="119.1"/><rect class="barra" x="181.3" y="79.3" width="17.5" height="112.7"/><rect class="barra" x="202.7" y="45.0" width="17.5" height="147.0"/><rect class="barra destaque" x="224.2" y="24.0" width="17.5" height="168.0"/><rect class="barra" x="245.6" y="39.1" width="17.5" height="152.9"/><rect class="barra" x="267.1" y="32.9" width="17.5" height="159.1"/><rect class="barra" x="288.5" y="68.1" width="17.5" height="123.9"/><rect class="barra" x="310.0" y="120.8" width="17.5" height="71.2"/><rect class="barra" x="331.5" y="91.2" width="17.5" height="100.8"/><rect class="barra" x="352.9" y="149.2" width="17.5" height="42.8"/><rect class="barra" x="374.4" y="95.6" width="17.5" height="96.4"/><rect class="barra" x="395.8" y="78.7" width="17.5" height="113.3"/><rect class="barra" x="417.3" y="55.6" width="17.5" height="136.4"/><rect class="barra" x="438.7" y="87.0" width="17.5" height="105.0"/><rect class="barra" x="460.2" y="67.9" width="17.5" height="124.1"/><rect class="barra" x="481.6" y="47.8" width="17.5" height="144.2"/><rect class="barra" x="503.1" y="46.2" width="17.5" height="145.8"/><rect class="barra" x="524.5" y="69.2" width="17.5" height="122.8"/><text class="anotacao" x="16.0" y="240.0" text-anchor="start">pior mês: 2025-08, 39,0%</text></svg>
     <details>
       <summary>Ver os números do gráfico</summary>
       <div class="tabela-rolagem"><table><tbody><tr><th scope="row">2025-01</th><td>14,3%</td></tr><tr><th scope="row">2025-02</th><td>29,6%</td></tr><tr><th scope="row">2025-03</th><td>14,4%</td></tr><tr><th scope="row">2025-04</th><td>13,9%</td></tr><tr><th scope="row">2025-05</th><td>27,7%</td></tr><tr><th scope="row">2025-06</th><td>26,2%</td></tr><tr><th scope="row">2025-07</th><td>34,1%</td></tr><tr><th scope="row">2025-08</th><td>39,0%</td></tr><tr><th scope="row">2025-09</th><td>35,5%</td></tr><tr><th scope="row">2025-10</th><td>37,0%</td></tr><tr><th scope="row">2025-11</th><td>28,8%</td></tr><tr><th scope="row">2025-12</th><td>16,5%</td></tr><tr><th scope="row">2026-01</th><td>23,4%</td></tr><tr><th scope="row">2026-02</th><td>9,9%</td></tr><tr><th scope="row">2026-03</th><td>22,4%</td></tr><tr><th scope="row">2026-04</th><td>26,3%</td></tr><tr><th scope="row">2026-05</th><td>31,7%</td></tr><tr><th scope="row">2026-06</th><td>24,4%</td></tr><tr><th scope="row">2026-07</th><td>28,8%</td></tr><tr><th scope="row">2026-08</th><td>33,5%</td></tr><tr><th scope="row">2026-09</th><td>33,9%</td></tr><tr><th scope="row">2026-10</th><td>28,5%</td></tr></tbody></table></div>
     </details>
   </figure>
 </article>
-<article class="projeto" id="p8" aria-labelledby="titulo-p8">
+<article class="projeto" id="mercado-de-dados" aria-labelledby="titulo-mercado-de-dados">
   <div class="projeto-texto">
-    <p class="codigo">P8</p>
-    <h3 id="titulo-p8">Mercado de dados no Brasil</h3>
+    <h3 id="titulo-mercado-de-dados">Mercado de Dados no Brasil</h3>
     <p class="pergunta">Quanto se ganha por cargo e senioridade, e isso cresceu acima da inflação?</p>
     <p><span class="selo reais">Dados reais</span> <span class="fonte">State of Data Brazil, Data Hackers e Bain &amp; Company (CC BY-NC-SA 4.0)</span></p>
     <dl class="numeros"><div class="numero"><dt>18.623</dt><dd>respostas em cinco edições</dd></div><div class="numero"><dt>56,8% → 40,2%</dt><dd>de trabalho 100% remoto, de 2021 a 2025-2026</dd></div><div class="numero"><dt>n &lt; 30</dt><dd>célula pequena não é publicada</dd></div></dl>
     <p class="achado">Corrigida pelo IPCA, a mediana ficou parada ou caiu em todos os cargos acompanhados.</p>
     <ul class="ferramentas" aria-label="Ferramentas"><li>estatística de dado agrupado</li><li>bootstrap</li><li>IPCA</li><li>pandas</li></ul>
-    <p class="acoes"><a class="botao" href="https://camila-raimundo-p8.vercel.app">Site do P8</a> <a class="link" href="https://github.com/CamilaRaimundo/p8-mercado-de-dados">Código do P8 no GitHub</a></p>
+    <p class="acoes"><a class="botao" href="https://mercado-de-dados.vercel.app">Site do projeto</a> <a class="link" href="https://github.com/CamilaRaimundo/Mercado-de-Dados">Código no GitHub</a></p>
   </div>
   <figure class="projeto-grafico">
-    <svg class="grafico" viewBox="0 0 560 308" role="img" aria-label="Mediana salarial de cada degrau da trilha, P8"><title>Mediana salarial de cada degrau da trilha, P8</title><desc>Barras com a mediana mensal estimada de cada degrau, de Analista de BI Júnior a Cientista de Dados Sênior.</desc><rect class="folha" x="0" y="0" width="560" height="308" fill="url(#mm)"/><text class="rotulo" x="16.0" y="30.0" text-anchor="start">Analista de BI Júnior</text><rect class="barra" x="16" y="38" width="96.7" height="16"/><text class="valor" x="120.7" y="52.0" text-anchor="start">R$ 3.469</text><text class="rotulo" x="16.0" y="82.0" text-anchor="start">Analista de BI Pleno</text><rect class="barra" x="16" y="90" width="168.3" height="16"/><text class="valor" x="192.3" y="104.0" text-anchor="start">R$ 6.040</text><text class="rotulo" x="16.0" y="134.0" text-anchor="start">Analista de BI Sênior</text><rect class="barra" x="16" y="142" width="252.1" height="16"/><text class="valor" x="276.1" y="156.0" text-anchor="start">R$ 9.043</text><text class="rotulo" x="16.0" y="186.0" text-anchor="start">Cientista de Dados Pleno</text><rect class="barra destaque" x="16" y="194" width="258.2" height="16"/><text class="valor" x="282.2" y="208.0" text-anchor="start">R$ 9.265</text><text class="rotulo" x="16.0" y="238.0" text-anchor="start">Cientista de Dados Sênior</text><rect class="barra destaque" x="16" y="246" width="408.0" height="16"/><text class="valor" x="432.0" y="260.0" text-anchor="start">R$ 14.638</text><text class="anotacao" x="16.0" y="298.0" text-anchor="start">mediana mensal, edição 2025/26</text></svg>
+    <svg class="grafico" viewBox="0 0 560 308" role="img" aria-label="Mediana salarial de cada degrau da trilha"><title>Mediana salarial de cada degrau da trilha</title><desc>Barras com a mediana mensal estimada de cada degrau, de Analista de BI Júnior a Cientista de Dados Sênior.</desc><rect class="folha" x="0" y="0" width="560" height="308" fill="url(#mm)"/><text class="rotulo" x="16.0" y="30.0" text-anchor="start">Analista de BI Júnior</text><rect class="barra" x="16" y="38" width="96.7" height="16"/><text class="valor" x="120.7" y="52.0" text-anchor="start">R$ 3.469</text><text class="rotulo" x="16.0" y="82.0" text-anchor="start">Analista de BI Pleno</text><rect class="barra" x="16" y="90" width="168.3" height="16"/><text class="valor" x="192.3" y="104.0" text-anchor="start">R$ 6.040</text><text class="rotulo" x="16.0" y="134.0" text-anchor="start">Analista de BI Sênior</text><rect class="barra" x="16" y="142" width="252.1" height="16"/><text class="valor" x="276.1" y="156.0" text-anchor="start">R$ 9.043</text><text class="rotulo" x="16.0" y="186.0" text-anchor="start">Cientista de Dados Pleno</text><rect class="barra destaque" x="16" y="194" width="258.2" height="16"/><text class="valor" x="282.2" y="208.0" text-anchor="start">R$ 9.265</text><text class="rotulo" x="16.0" y="238.0" text-anchor="start">Cientista de Dados Sênior</text><rect class="barra destaque" x="16" y="246" width="408.0" height="16"/><text class="valor" x="432.0" y="260.0" text-anchor="start">R$ 14.638</text><text class="anotacao" x="16.0" y="298.0" text-anchor="start">mediana mensal, edição 2025/26</text></svg>
     <details>
       <summary>Ver os números do gráfico</summary>
       <div class="tabela-rolagem"><table><tbody><tr><th scope="row">Analista de BI Júnior</th><td>R$ 3.469 (57 respostas)</td></tr><tr><th scope="row">Analista de BI Pleno</th><td>R$ 6.040 (81 respostas)</td></tr><tr><th scope="row">Analista de BI Sênior</th><td>R$ 9.043 (58 respostas)</td></tr><tr><th scope="row">Cientista de Dados Pleno</th><td>R$ 9.265 (139 respostas)</td></tr><tr><th scope="row">Cientista de Dados Sênior</th><td>R$ 14.638 (144 respostas)</td></tr></tbody></table></div>
     </details>
   </figure>
 </article>
-<article class="projeto" id="p10" aria-labelledby="titulo-p10">
+<article class="projeto" id="assistente-de-dados-rag" aria-labelledby="titulo-assistente-de-dados-rag">
   <div class="projeto-texto">
-    <p class="codigo">P10</p>
-    <h3 id="titulo-p10">Assistente que responde sobre os projetos, com citação</h3>
+    <h3 id="titulo-assistente-de-dados-rag">Assistente de Dados com RAG</h3>
     <p class="pergunta">Dá para perguntar sobre a documentação e ter resposta com fonte, sem inventar?</p>
     <p><span class="selo reais">Dados reais</span> <span class="fonte">Documentação do próprio portfólio, 363 trechos</span></p>
     <dl class="numeros"><div class="numero"><dt>100%</dt><dd>das perguntas acham o trecho certo entre os 3 primeiros</dd></div><div class="numero"><dt>100%</dt><dd>das perguntas fora do assunto são recusadas</dd></div><div class="numero"><dt>100%</dt><dd>das citações apontam trecho real</dd></div></dl>
     <p class="achado">A busca por caractere salva a palavra digitada errado, onde a busca por palavra se perde.</p>
     <ul class="ferramentas" aria-label="Ferramentas"><li>RAG</li><li>BM25</li><li>TF-IDF</li><li>RRF</li><li>LLM com citação</li><li>avaliação</li></ul>
-    <p class="acoes"><a class="botao" href="https://camila-raimundo-p10.vercel.app">Site do P10</a> <a class="link" href="https://github.com/CamilaRaimundo/p10-assistente-dados-rag">Código do P10 no GitHub</a></p>
+    <p class="acoes"><a class="botao" href="https://assistente-de-dados-rag.vercel.app">Site do projeto</a> <a class="link" href="https://github.com/CamilaRaimundo/Assistente-de-Dados-RAG">Código no GitHub</a></p>
   </div>
   <figure class="projeto-grafico">
-    <svg class="grafico" viewBox="0 0 560 204" role="img" aria-label="Acerto entre os 3 primeiros com uma palavra digitada errado, P10"><title>Acerto entre os 3 primeiros com uma palavra digitada errado, P10</title><desc>Barras do recall no top 3 de cada modo de busca quando a pergunta é uma palavra só, com erro de digitação.</desc><rect class="folha" x="0" y="0" width="560" height="204" fill="url(#mm)"/><text class="rotulo" x="16.0" y="30.0" text-anchor="start">Só palavra (BM25)</text><rect class="barra" x="16" y="38" width="306.0" height="16"/><text class="valor" x="330.0" y="52.0" text-anchor="start">75%</text><text class="rotulo" x="16.0" y="82.0" text-anchor="start">Só caractere</text><rect class="barra" x="16" y="90" width="408.0" height="16"/><text class="valor" x="432.0" y="104.0" text-anchor="start">100%</text><text class="rotulo" x="16.0" y="134.0" text-anchor="start">Híbrido (RRF)</text><rect class="barra destaque" x="16" y="142" width="408.0" height="16"/><text class="valor" x="432.0" y="156.0" text-anchor="start">100%</text><text class="anotacao" x="16.0" y="194.0" text-anchor="start">perguntas de uma palavra com erro de digitação</text></svg>
+    <svg class="grafico" viewBox="0 0 560 204" role="img" aria-label="Acerto entre os 3 primeiros com uma palavra digitada errado"><title>Acerto entre os 3 primeiros com uma palavra digitada errado</title><desc>Barras do recall no top 3 de cada modo de busca quando a pergunta é uma palavra só, com erro de digitação.</desc><rect class="folha" x="0" y="0" width="560" height="204" fill="url(#mm)"/><text class="rotulo" x="16.0" y="30.0" text-anchor="start">Só palavra (BM25)</text><rect class="barra" x="16" y="38" width="306.0" height="16"/><text class="valor" x="330.0" y="52.0" text-anchor="start">75%</text><text class="rotulo" x="16.0" y="82.0" text-anchor="start">Só caractere</text><rect class="barra" x="16" y="90" width="408.0" height="16"/><text class="valor" x="432.0" y="104.0" text-anchor="start">100%</text><text class="rotulo" x="16.0" y="134.0" text-anchor="start">Híbrido (RRF)</text><rect class="barra destaque" x="16" y="142" width="408.0" height="16"/><text class="valor" x="432.0" y="156.0" text-anchor="start">100%</text><text class="anotacao" x="16.0" y="194.0" text-anchor="start">perguntas de uma palavra com erro de digitação</text></svg>
     <details>
       <summary>Ver os números do gráfico</summary>
       <div class="tabela-rolagem"><table><tbody><tr><th scope="row">Só palavra (BM25)</th><td>75,0%</td></tr><tr><th scope="row">Só caractere</th><td>100,0%</td></tr><tr><th scope="row">Híbrido (RRF)</th><td>100,0%</td></tr></tbody></table></div>
@@ -244,17 +233,12 @@
 </article>
   </section>
   <section class="faixa carreira" id="carreira" aria-labelledby="titulo-carreira">
-    <h2 id="titulo-carreira">Carreira</h2>
-    <ol class="passos">
-      <li><strong>Hoje:</strong> programadora, com suporte em SQL e automação (RPA).</li>
-      <li><strong>Próximo passo:</strong> analista de BI, com modelagem, DAX e warehouse.</li>
-      <li><strong>Depois:</strong> cientista de dados, com experimento, modelo em produção e série temporal.</li>
-    </ol>
-    <p>O plano tem número. Pela pesquisa State of Data, que o P8 analisa, este é o caminho em salário:</p>
+    <h2 id="titulo-carreira">Mercado de dados</h2>
+    <p>Quanto se ganha em cada degrau da área, pela pesquisa State of Data que o projeto Mercado de Dados no Brasil analisa:</p>
     
 <div class="tabela-rolagem">
   <table class="trilha">
-    <caption>Mediana salarial mensal estimada, State of Data 2025/26 (P8)</caption>
+    <caption>Mediana salarial mensal estimada, State of Data 2025/26 (projeto Mercado de Dados no Brasil)</caption>
     <thead><tr><th scope="col">Degrau</th><th scope="col">Mediana</th><th scope="col">IC 95%</th><th scope="col">Respostas</th></tr></thead>
     <tbody><tr><th scope="row">Analista de BI Júnior</th><td>R$ 3.469</td><td>R$ 3.038 a R$ 3.875</td><td>57</td></tr><tr><th scope="row">Analista de BI Pleno</th><td>R$ 6.040</td><td>R$ 5.516 a R$ 6.630</td><td>81</td></tr><tr><th scope="row">Analista de BI Sênior</th><td>R$ 9.043</td><td>R$ 7.905 a R$ 10.000</td><td>58</td></tr><tr><th scope="row">Cientista de Dados Pleno</th><td>R$ 9.265</td><td>R$ 8.667 a R$ 9.743</td><td>139</td></tr><tr><th scope="row">Cientista de Dados Sênior</th><td>R$ 14.638</td><td>R$ 13.810 a R$ 15.610</td><td>144</td></tr></tbody>
   </table>

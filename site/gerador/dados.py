@@ -1,8 +1,8 @@
 """Leitura do que cada projeto mediu.
 
 Nenhum número do site é digitado: tudo sai do `resultados/resultados.json`
-de cada projeto (P1, P4 a P11), da tabela de conferência do P2 e do documento
-de otimização que o script de medição do P3 grava. Se um desses arquivos
+de cada projeto, da tabela de conferência do Relatório Gerencial e do documento
+de otimização que o script de medição do SQL Analítico grava. Se um desses arquivos
 mudar de forma, a construção falha aqui, em vez de publicar número velho.
 
 Cada projeto mora no seu repositório. A pasta `site/dados` guarda uma cópia
@@ -61,7 +61,7 @@ class Projeto:
     @property
     def site(self) -> str:
         """Site próprio do projeto, publicado a partir do repositório dele."""
-        return f"https://camila-raimundo-{self.codigo.lower()}.vercel.app"
+        return f"https://{self.pasta.lower()}.vercel.app"
 
 
 def _json(raiz: Path, pasta: str) -> dict[str, Any]:
@@ -83,7 +83,7 @@ def _campo(dados: dict[str, Any], *caminho: str) -> Any:
 
 
 def p1(raiz: Path) -> Projeto:
-    pasta = "p1-mis-recuperacao-credito"
+    pasta = "MIS-Recuperacao-de-Credito"
     d = _json(raiz, pasta)
     funil = _campo(d, "funil_total")
     etapas = [
@@ -103,8 +103,8 @@ def p1(raiz: Path) -> Projeto:
     return Projeto(
         codigo="P1",
         pasta=pasta,
-        titulo="MIS de recuperação de crédito",
-        trilha="BI",
+        titulo="MIS de Recuperação de Crédito",
+        trilha="Análise e engenharia de dados",
         pergunta="Quanto a carteira recupera, por qual canal, e onde o funil perde gente?",
         selo="Dados simulados",
         fonte="Gerador próprio com semente fixa",
@@ -116,7 +116,7 @@ def p1(raiz: Path) -> Projeto:
         achado="O funil perde mais entre acionar e falar com a pessoa certa.",
         grafico=g.barras(
             itens,
-            "Funil de cobrança do P1",
+            "Funil de cobrança",
             "Barras horizontais com a contagem de cada etapa do funil, de acionamentos a acordos.",
             anotacao=f"{f.inteiro(funil['acordos'])} acordos de {f.inteiro(funil['acionamentos'])} acionamentos",
         ),
@@ -126,7 +126,7 @@ def p1(raiz: Path) -> Projeto:
 
 
 def p2(raiz: Path) -> Projeto:
-    pasta = "p2-relatorio-gerencial-excel"
+    pasta = "Relatorio-Gerencial-Excel"
     caminho = raiz / pasta / "docs" / "valores_esperados.csv"
     if not caminho.exists():
         raise FonteInvalida(f"falta {caminho}")
@@ -150,8 +150,8 @@ def p2(raiz: Path) -> Projeto:
     return Projeto(
         codigo="P2",
         pasta=pasta,
-        titulo="Relatório gerencial automatizado em Excel",
-        trilha="BI",
+        titulo="Relatório Gerencial em Excel",
+        trilha="Análise e engenharia de dados",
         pergunta="Como fechar o mês em minutos quando cada arquivo chega de um jeito?",
         selo="Dados simulados",
         fonte="Distribuidora fictícia, calibrada contra demonstração pública do setor",
@@ -169,7 +169,7 @@ def p2(raiz: Path) -> Projeto:
             [meses[0], meses[-1]]
             if len(meses) == 2
             else [meses[0], *[""] * (len(meses) - 2), meses[-1]],
-            "Resultado operacional do P2, realizado e orçado",
+            "Resultado operacional, realizado e orçado",
             "Duas linhas mensais: o resultado operacional orçado e o realizado.",
             f.reais,
         ),
@@ -181,7 +181,7 @@ def p2(raiz: Path) -> Projeto:
     )
 
 
-# O documento de medição do P3 é gravado sem acento. Aqui só se devolve a grafia.
+# O documento de medição do SQL Analítico é gravado sem acento. Aqui só se devolve a grafia.
 _ACENTOS = {
     "avaliacoes com nota 1": "avaliações com nota 1",
     "buscar um pedido pelo cliente": "buscar um pedido pelo cliente",
@@ -197,7 +197,7 @@ _LINHA_PONTUAL = re.compile(
 
 
 def p3(raiz: Path) -> Projeto:
-    pasta = "p3-sql-analitico-ecommerce"
+    pasta = "SQL-Analitico-Ecommerce"
     documento = raiz / pasta / "docs" / "otimizacao.md"
     if not documento.exists():
         raise FonteInvalida(f"falta {documento}")
@@ -232,8 +232,8 @@ def p3(raiz: Path) -> Projeto:
     return Projeto(
         codigo="P3",
         pasta=pasta,
-        titulo="SQL analítico sobre o e-commerce da Olist",
-        trilha="BI",
+        titulo="SQL Analítico em E-commerce",
+        trilha="Análise e engenharia de dados",
         pergunta="O que o SQL responde sobre vendas, entrega e recompra, e quando índice ajuda?",
         selo="Dados simulados",
         fonte="Esquema e proporções do dataset público da Olist (CC BY-NC-SA 4.0)",
@@ -255,7 +255,7 @@ def p3(raiz: Path) -> Projeto:
                 )
                 for nome, _, _, vezes in pontuais
             ],
-            "Ganho com índice nas consultas pontuais do P3",
+            "Ganho com índice nas consultas pontuais",
             "Barras com quantas vezes cada consulta pontual ficou mais rápida com índice.",
             anotacao=f"de {f.decimal(melhor[1], 2)} ms para {f.decimal(melhor[2], 2)} ms",
         ),
@@ -268,7 +268,7 @@ def p3(raiz: Path) -> Projeto:
 
 
 def p4(raiz: Path) -> Projeto:
-    pasta = "p4-analytics-engineering-dbt"
+    pasta = "Analytics-Engineering-dbt"
     d = _json(raiz, pasta)
     mensal = _campo(d, "receita_mensal")
     meses = [m["ano_mes"] for m in mensal]
@@ -276,11 +276,11 @@ def p4(raiz: Path) -> Projeto:
     return Projeto(
         codigo="P4",
         pasta=pasta,
-        titulo="Analytics engineering com dbt",
-        trilha="BI",
+        titulo="Analytics Engineering com dbt",
+        trilha="Análise e engenharia de dados",
         pergunta="Como transformar SQL num warehouse que outra pessoa consegue manter e confiar?",
         selo="Dados simulados",
-        fonte="Base em escala do P3, no esquema da Olist",
+        fonte="Base em escala do SQL Analítico, no esquema da Olist",
         numeros=[
             Numero(f.inteiro(_campo(d, "pedidos")), "pedidos na fato, com contrato de tipos"),
             Numero(
@@ -295,7 +295,7 @@ def p4(raiz: Path) -> Projeto:
         grafico=g.linhas(
             [g.Serie("receita", receita, destaque=True)],
             [meses[0], *[""] * (len(meses) - 2), meses[-1]],
-            "Receita mensal do mart financeiro do P4",
+            "Receita mensal do mart financeiro",
             "Linha com a receita de cada mês no mart financeiro.",
             f.reais,
             anotacao=f"{f.reais(float(_campo(d, 'receita_total')))} em {len(meses)} meses",
@@ -306,7 +306,7 @@ def p4(raiz: Path) -> Projeto:
 
 
 def p5(raiz: Path) -> Projeto:
-    pasta = "p5-propensao-pagamento"
+    pasta = "Propensao-a-Pagamento"
     d = _json(raiz, pasta)
     teste, frio = _campo(d, "teste"), _campo(d, "teste_sem_acordo_em_aberto")
     nomes = {
@@ -319,11 +319,11 @@ def p5(raiz: Path) -> Projeto:
     return Projeto(
         codigo="P5",
         pasta=pasta,
-        titulo="Propensão a pagamento, do dado ao serviço",
+        titulo="Propensão a Pagamento",
         trilha="Ciência de Dados",
         pergunta="Quem tem mais chance de pagar nos próximos 30 dias, e o modelo ganha da regra que já existe?",
         selo="Dados simulados",
-        fonte="Carteira do P1, montada no ponto do tempo",
+        fonte="Carteira do MIS de Recuperação de Crédito, montada no ponto do tempo",
         numeros=[
             Numero(
                 f.decimal(teste[escolhido]["auc"]),
@@ -351,7 +351,7 @@ def p5(raiz: Path) -> Projeto:
             ],
             0.5,
             1.0,
-            "AUC de cada candidato no período de teste do P5",
+            "AUC de cada candidato no período de teste",
             "Pontos num eixo de 0,5 a 1,0 com o AUC da regra, da logística e do LightGBM.",
             referencia=(0.5, "acaso"),
         ),
@@ -364,7 +364,7 @@ def p5(raiz: Path) -> Projeto:
 
 
 def p6(raiz: Path) -> Projeto:
-    pasta = "p6-teste-ab-mensagens"
+    pasta = "Teste-AB-de-Mensagens"
     d = _json(raiz, pasta)
     bracos = _campo(d, "bracos")
     espiada = _campo(d, "espiada")
@@ -385,7 +385,7 @@ def p6(raiz: Path) -> Projeto:
     return Projeto(
         codigo="P6",
         pasta=pasta,
-        titulo="Teste A/B de mensagens de cobrança",
+        titulo="Teste A/B de Mensagens",
         trilha="Ciência de Dados",
         pergunta="Qual mensagem faz mais gente pagar, e como saber que o resultado não é sorte?",
         selo="Dados simulados",
@@ -403,7 +403,7 @@ def p6(raiz: Path) -> Projeto:
             itens,
             -limite,
             limite,
-            "Efeito de cada mensagem no P6, com intervalo de 95%",
+            "Efeito de cada mensagem, com intervalo de 95%",
             "Pontos com intervalo da diferença de pagamento em 7 dias contra o controle; a linha marca o zero.",
             referencia=(0.0, "sem efeito"),
             anotacao="pontos percentuais contra o controle",
@@ -420,7 +420,7 @@ def p6(raiz: Path) -> Projeto:
 
 
 def p7(raiz: Path) -> Projeto:
-    pasta = "p7-previsao-energia-solar"
+    pasta = "Previsao-Energia-Solar"
     d = _json(raiz, pasta)
     corte = _campo(d, "corte")
     por_mes = _campo(corte, "por_mes")
@@ -430,7 +430,7 @@ def p7(raiz: Path) -> Projeto:
     return Projeto(
         codigo="P7",
         pasta=pasta,
-        titulo="Energia solar no Nordeste: previsão, corte e falha",
+        titulo="Previsão de Energia Solar no Nordeste",
         trilha="Ciência de Dados",
         pergunta="Quanto da energia solar possível a rede deixou de usar, e dá para prever o dia seguinte?",
         selo="Dados reais",
@@ -457,7 +457,7 @@ def p7(raiz: Path) -> Projeto:
                 )
                 for m in por_mes
             ],
-            "Fração da geração solar cortada por mês no Nordeste, P7",
+            "Fração da geração solar cortada por mês no Nordeste",
             "Colunas mensais com a fração da geração de referência que não foi realizada por corte.",
             lambda v: f.percentual(v, 0),
             anotacao=f"pior mês: {maior['mes']}, {f.percentual(maior['fracao_cortada'])}",
@@ -475,7 +475,7 @@ def _trilha(d: dict[str, Any]) -> list[dict[str, Any]]:
 
 
 def p8(raiz: Path) -> Projeto:
-    pasta = "p8-mercado-de-dados"
+    pasta = "Mercado-de-Dados"
     d = _json(raiz, pasta)
     degraus = _trilha(d)
     remoto = _campo(d, "remoto_por_edicao")
@@ -483,7 +483,7 @@ def p8(raiz: Path) -> Projeto:
     return Projeto(
         codigo="P8",
         pasta=pasta,
-        titulo="Mercado de dados no Brasil",
+        titulo="Mercado de Dados no Brasil",
         trilha="Ciência de Dados",
         pergunta="Quanto se ganha por cargo e senioridade, e isso cresceu acima da inflação?",
         selo="Dados reais",
@@ -510,7 +510,7 @@ def p8(raiz: Path) -> Projeto:
                 )
                 for c in degraus
             ],
-            "Mediana salarial de cada degrau da trilha, P8",
+            "Mediana salarial de cada degrau da trilha",
             "Barras com a mediana mensal estimada de cada degrau, de Analista de BI Júnior a Cientista de Dados Sênior.",
             anotacao="mediana mensal, edição 2025/26",
         ),
@@ -523,7 +523,7 @@ def p8(raiz: Path) -> Projeto:
 
 
 def p9(raiz: Path) -> Projeto:
-    pasta = "p9-orquestracao-dagster"
+    pasta = "Orquestracao-com-Dagster"
     d = _json(raiz, pasta)
     normal = _campo(d, "execucao_normal")
     bloqueio = _campo(d, "execucao_com_limite_zerado")
@@ -531,21 +531,21 @@ def p9(raiz: Path) -> Projeto:
     modelo = _campo(normal, "assets", "modelo_propensao")
     dbt = _campo(normal, "assets", "warehouse_ecommerce")
     if not normal["sucesso"] or not bloqueio["modelo_bloqueado"]:
-        raise FonteInvalida("a medição do P9 não comprovou o bloqueio")
+        raise FonteInvalida("a medição da orquestração não comprovou o bloqueio")
     nomes = {
-        "carteira_cobranca": "Carteira (P1)",
-        "modelo_propensao": "Modelo (P5)",
-        "warehouse_ecommerce": "Warehouse (P4)",
+        "carteira_cobranca": "Carteira de cobrança",
+        "modelo_propensao": "Modelo de propensão",
+        "warehouse_ecommerce": "Warehouse do e-commerce",
     }
     produzidos = set(bloqueio["assets_produzidos"])
     return Projeto(
         codigo="P9",
         pasta=pasta,
-        titulo="Orquestração dos pipelines com Dagster",
-        trilha="BI",
+        titulo="Orquestração com Dagster",
+        trilha="Análise e engenharia de dados",
         pergunta="Quem roda o quê, em que ordem, e o que acontece quando o dado de origem vem ruim?",
         selo="Dados simulados",
-        fonte="Bases do P1 e do P3, os mesmos pipelines do P1, P4 e P5",
+        fonte="Os mesmos pipelines do MIS de Recuperação de Crédito, do Analytics Engineering e da Propensão a Pagamento",
         numeros=[
             Numero(f.inteiro(carteira["linhas_lidas"]), "linhas lidas na carteira por execução"),
             Numero(f.percentual(carteira["taxa_de_rejeicao"]), "rejeitadas, contra o limite de 5%"),
@@ -565,7 +565,7 @@ def p9(raiz: Path) -> Projeto:
                 )
                 for chave, rotulo in nomes.items()
             ],
-            "Assets produzidos com o limite de rejeição zerado, P9",
+            "Assets produzidos com o limite de rejeição zerado",
             "Barras dos três assets na execução com a checagem reprovando: "
             "carteira e warehouse produzidos, modelo bloqueado.",
             anotacao=f"na execução normal, os três; modelo com AUC {f.decimal(modelo['auc_teste'])}",
@@ -580,7 +580,7 @@ def p9(raiz: Path) -> Projeto:
 
 
 def p10(raiz: Path) -> Projeto:
-    pasta = "p10-assistente-dados-rag"
+    pasta = "Assistente-de-Dados-RAG"
     d = _json(raiz, pasta)
     unica = _campo(d, "recuperacao", "palavra_unica_com_erro")
     normal = float(_campo(d, "recuperacao", "sem_erro", "hibrido", "recall", "3"))
@@ -593,7 +593,7 @@ def p10(raiz: Path) -> Projeto:
     return Projeto(
         codigo="P10",
         pasta=pasta,
-        titulo="Assistente que responde sobre os projetos, com citação",
+        titulo="Assistente de Dados com RAG",
         trilha="Ciência de Dados",
         pergunta="Dá para perguntar sobre a documentação e ter resposta com fonte, sem inventar?",
         selo="Dados reais",
@@ -619,7 +619,7 @@ def p10(raiz: Path) -> Projeto:
                 g.Barra(nome, acertos[m], f.percentual(acertos[m], 0), m == "hibrido")
                 for m, nome in modos
             ],
-            "Acerto entre os 3 primeiros com uma palavra digitada errado, P10",
+            "Acerto entre os 3 primeiros com uma palavra digitada errado",
             "Barras do recall no top 3 de cada modo de busca quando a pergunta é uma "
             "palavra só, com erro de digitação.",
             anotacao="perguntas de uma palavra com erro de digitação",
@@ -630,13 +630,13 @@ def p10(raiz: Path) -> Projeto:
 
 
 def p11(raiz: Path) -> Projeto:
-    pasta = "p11-robo-conciliacao"
+    pasta = "Robo-de-Conciliacao"
     d = _json(raiz, pasta)
     estados = _campo(d, "estados")
     defeitos = _campo(d, "defeitos_no_lote")
     conciliacao = _campo(d, "conciliacao")
     if not conciliacao["bate"]:
-        raise FonteInvalida("a conciliação do P11 não bateu")
+        raise FonteInvalida("a conciliação do robô não bateu")
     itens = [
         ("Baixados no portal", estados["feito"], False),
         ("Valor divergente", defeitos["valor_divergente"], True),
@@ -647,8 +647,8 @@ def p11(raiz: Path) -> Projeto:
     return Projeto(
         codigo="P11",
         pasta=pasta,
-        titulo="Robô de conciliação de pagamentos (RPA)",
-        trilha="BI",
+        titulo="Robô de Conciliação (RPA)",
+        trilha="Análise e engenharia de dados",
         pergunta="Como baixar 2 mil pagamentos num portal instável sem baixar nenhum duas vezes?",
         selo="Dados simulados",
         fonte="Lote e portal legado simulados, com falha aleatória",
@@ -668,7 +668,7 @@ def p11(raiz: Path) -> Projeto:
                 g.Barra(nome, float(valor), f.inteiro(valor), destaque)
                 for nome, valor, destaque in itens
             ],
-            "Destino de cada item do lote, P11",
+            "Destino de cada item do lote",
             "Barras com a quantidade de itens baixados, separados por valor divergente "
             "ou boleto inexistente, e perdidos por erro de sistema.",
             anotacao=(
@@ -698,4 +698,4 @@ def projetos(raiz: Path = RAIZ) -> list[Projeto]:
 
 
 def trilha_de_carreira(raiz: Path = RAIZ) -> list[dict[str, Any]]:
-    return _trilha(_json(raiz, "p8-mercado-de-dados"))
+    return _trilha(_json(raiz, "Mercado-de-Dados"))
