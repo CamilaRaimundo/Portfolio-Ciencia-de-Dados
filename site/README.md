@@ -1,30 +1,46 @@
 # Site do portfólio
 
-Página única com os onze projetos e o plano de carreira. É gerada em Python a
-partir do que cada projeto mediu: nenhum número é digitado no HTML.
+No ar em [camila-raimundo.vercel.app](https://camila-raimundo.vercel.app).
+
+Gera duas coisas, em Python, a partir do que cada projeto mediu (nenhum
+número é digitado no HTML):
+
+- a **vitrine**, uma página com os onze projetos e o plano de carreira;
+- o **site de cada projeto**, uma página própria publicada a partir do
+  repositório dele, em `camila-raimundo-p1.vercel.app` até
+  `camila-raimundo-p11.vercel.app`.
 
 ## Como funciona
 
 ```mermaid
 flowchart LR
-    R[resultados.json de cada projeto<br/>tabela do P2, medição do P3] --> G[gerador/dados.py<br/>lê e confere]
+    GH[main de cada repositório<br/>resultados.json, tabela do P2, medição do P3] --> D[scripts/sincronizar_resultados.py<br/>cópia em dados/]
+    D --> G[gerador/dados.py<br/>lê e confere]
     G --> S[gerador/graficos.py<br/>SVG na quadrícula]
     T[src/styles/tokens.css<br/>+ site.css] --> P[publico/estilo.css]
-    G & S --> H[publico/index.html]
+    G & S --> H[publico/index.html<br/>vitrine]
+    G & S --> J[projetos/pasta/index.html<br/>página de cada projeto]
+    J --> E[scripts/exportar_site_do_projeto.py<br/>site/ no repositório do projeto]
 ```
 
 - **Sem script.** A CSP é `script-src 'none'` e não há estilo inline.
 - **Tokens.** Cor só em `src/styles/tokens.css`, com contraste conferido por
   `scripts/verificar-contraste.mjs`. A identidade está em [DESIGN.md](DESIGN.md).
 - **Sincronia.** O teste `test_publico_versionado_esta_atualizado` falha se
-  algum projeto mudar de número e o site não for gerado de novo.
+  algum resultado mudar e a vitrine ou a página de um projeto não for gerada
+  de novo. `sincronizar_resultados.py --conferir` diz se a cópia em `dados/`
+  está atrás da `main` de algum projeto.
 
 ## Como gerar
 
 ```bash
 cd site
-uv run python -m gerador                    # grava publico/index.html e publico/estilo.css
-node scripts/verificar-contraste.mjs        # 62 pares de cor, dois temas
+uv run python scripts/sincronizar_resultados.py   # baixa os resultados da main de cada projeto
+uv run python -m gerador                          # vitrine e páginas dos projetos
+node scripts/verificar-contraste.mjs              # 62 pares de cor, dois temas
+
+# site de um projeto, dentro do repositório dele
+uv run python scripts/exportar_site_do_projeto.py p3-sql-analitico-ecommerce ../../p3-sql-analitico-ecommerce
 ```
 
 Para ver: abrir `publico/index.html` no navegador.
@@ -32,7 +48,7 @@ Para ver: abrir `publico/index.html` no navegador.
 ## Como testar
 
 ```bash
-uv run pytest site
+uv run pytest
 node --test site/tests/verificar-contraste.node-test.mjs site/tests/exportar-tokens.node-test.mjs
 ```
 
@@ -40,4 +56,5 @@ node --test site/tests/verificar-contraste.node-test.mjs site/tests/exportar-tok
 
 `vercel.json` serve a pasta `publico/` sem passo de construção e manda os
 cabeçalhos de segurança (CSP, HSTS, `nosniff`, `Referrer-Policy`,
-`Permissions-Policy`). A publicação depende da conta da autora.
+`Permissions-Policy`). Cada site de projeto leva o mesmo `vercel.json`. Na
+Vercel, a `main` de cada repositório é a produção e a `develop` é a prévia.

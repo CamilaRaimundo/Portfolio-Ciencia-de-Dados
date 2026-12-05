@@ -71,4 +71,4 @@ a regra.
 
 ## SLO da API
 
-Ver [`p5-propensao-pagamento/docs/operacao.md`](../p5-propensao-pagamento/docs/operacao.md).
+Ver [`p5-propensao-pagamento/docs/operacao.md`](https://github.com/CamilaRaimundo/p5-propensao-pagamento/blob/main/docs/operacao.md).
