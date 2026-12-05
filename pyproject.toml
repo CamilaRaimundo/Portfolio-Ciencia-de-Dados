@@ -1,0 +1,74 @@
+# Vitrine do portfólio: o README com todos os projetos, o gerador do site,
+# a matriz de vagas e a observabilidade. Não é um pacote para instalar: o
+# gerador usa só a biblioteca padrão, e o que fica aqui são as ferramentas de
+# desenvolvimento e a configuração de lint, tipos e testes.
+
+[project]
+name = "portfolio-dados"
+version = "1.0.0"
+description = "Vitrine do portfólio de BI e ciência de dados de Camila Pereira Raimundo"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+authors = [{ name = "Camila Pereira Raimundo", email = "camilaapereira.r@gmail.com" }]
+dependencies = []
+
+[tool.uv]
+package = false
+
+[dependency-groups]
+# Ferramentas de desenvolvimento. Piso mínimo de versão; o lock do uv congela o ambiente.
+dev = [
+    "pytest>=8.3",
+    "pytest-cov>=6.0",
+    "mypy>=1.14",
+    "ruff>=0.9",
+    "pre-commit>=4.0",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = ["**/target/", "**/dbt_packages/"]
+
+[tool.ruff.lint]
+# E e F pegam erro de sintaxe e nome que nao existe. I ordena os imports. UP
+# tira construcao que a versao do Python ja aposentou. B pega armadilha
+# conhecida, como valor mutavel em argumento padrao. SIM aponta condicional que
+# da para escrever direto. ANN exige anotacao de tipo, que e o que permite o
+# mypy --strict passar. PD pega uso de pandas que costuma esconder defeito.
+select = ["E", "F", "I", "UP", "B", "SIM", "ANN", "PD", "RUF", "C4", "PTH"]
+ignore = [
+    "E501",    # linha longa aqui costuma ser formula ou SQL, quebrar atrapalha
+    "ANN401",  # Any aparece em fronteira com biblioteca sem tipo
+    "RUF001",  # acento em string e esperado: a interface e em portugues
+    "RUF002",
+    "RUF003",
+]
+
+[tool.ruff.lint.per-file-ignores]
+# Teste pode repetir valor magico e dispensar anotacao de retorno: o que importa
+# nele e o numero esperado estar visivel na linha, nao a assinatura.
+"**/tests/**" = ["ANN201", "ANN001", "ANN202", "ANN205"]
+"**/conftest.py" = ["ANN201", "ANN001", "ANN202"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["gerador"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_unreachable = true
+warn_no_return = true
+show_error_codes = true
+
+[tool.pytest.ini_options]
+testpaths = ["site/tests"]
+addopts = "-q --strict-markers --strict-config --import-mode=importlib"
+
+[tool.coverage.run]
+source = ["site/gerador"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+fail_under = 90
