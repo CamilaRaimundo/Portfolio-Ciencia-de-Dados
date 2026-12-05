@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import re
+from html import escape
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -13,6 +14,7 @@ from gerador import formato as f
 from gerador import graficos as g
 from gerador.__main__ import construir
 from gerador.dados import RAIZ, FonteInvalida, p5, projetos, trilha_de_carreira
+from gerador.pagina import montar_projeto
 
 SITE = Path(__file__).resolve().parents[1]
 
@@ -20,7 +22,7 @@ SITE = Path(__file__).resolve().parents[1]
 @pytest.fixture(scope="module")
 def pagina(tmp_path_factory: pytest.TempPathFactory) -> str:
     destino = tmp_path_factory.mktemp("publico")
-    return construir(destino).read_text(encoding="utf-8")
+    return construir(destino, destino / "projetos").read_text(encoding="utf-8")
 
 
 class TestFormato:
@@ -132,7 +134,7 @@ class TestTokens:
             assert not re.search(r"#[0-9a-fA-F]{6}\b", texto), arquivo.name
 
     def test_bloco_do_exportador_nao_vai_para_o_navegador(self, tmp_path):
-        construir(tmp_path)
+        construir(tmp_path, tmp_path / "projetos")
         assert "@theme" not in (tmp_path / "estilo.css").read_text(encoding="utf-8")
 
 
@@ -164,11 +166,59 @@ class TestGraficos:
 
 def test_publico_versionado_esta_atualizado(tmp_path):
     """O site do repositório é o que o gerador produz agora: nada desatualizado."""
-    construir(tmp_path)
+    construir(tmp_path / "publico", tmp_path / "projetos")
     for nome in ("index.html", "estilo.css"):
-        novo = (tmp_path / nome).read_text(encoding="utf-8")
+        novo = (tmp_path / "publico" / nome).read_text(encoding="utf-8")
         versionado = (SITE / "publico" / nome).read_text(encoding="utf-8")
         assert novo == versionado, f"rode `uv run python -m gerador` em site/: {nome} mudou"
+    for p in projetos():
+        novo = (tmp_path / "projetos" / p.pasta / "index.html").read_text(encoding="utf-8")
+        versionado = (SITE / "projetos" / p.pasta / "index.html").read_text(encoding="utf-8")
+        assert novo == versionado, f"rode `uv run python -m gerador` em site/: {p.pasta} mudou"
+
+
+class TestSiteDeCadaProjeto:
+    @pytest.mark.parametrize("projeto", projetos(), ids=lambda p: p.codigo)
+    def test_pagina_propria_com_grafico_numeros_e_links(self, projeto):
+        html = montar_projeto(projeto)
+        assert html.count('<svg class="grafico"') == 1
+        assert "Ver os números do gráfico" in html
+        assert f"https://github.com/CamilaRaimundo/{projeto.pasta}" in html
+        assert "https://camila-raimundo.vercel.app" in html
+        for numero in projeto.numeros:
+            assert escape(numero.valor) in html
+
+    @pytest.mark.parametrize("projeto", projetos(), ids=lambda p: p.codigo)
+    def test_pagina_propria_sem_script_com_csp_e_sem_travessao(self, projeto):
+        html = montar_projeto(projeto)
+        leitor = _Contador()
+        leitor.feed(html)
+        assert not any(tag in {"script", "style"} for tag, _ in leitor.tags)
+        assert not any("style" in attrs for _, attrs in leitor.tags)
+        assert "script-src 'none'" in html
+        assert '<html lang="pt-BR">' in html
+        assert "—" not in html
+
+    def test_a_vitrine_aponta_para_o_site_de_cada_projeto(self, pagina):
+        for p in projetos():
+            assert p.site == f"https://camila-raimundo-{p.codigo.lower()}.vercel.app"
+            assert f'href="{p.site}"' in pagina
+
+    def test_o_exportador_monta_o_site_completo(self, tmp_path):
+        import importlib.util
+
+        caminho = SITE / "scripts" / "exportar_site_do_projeto.py"
+        especificacao = importlib.util.spec_from_file_location("exportador", caminho)
+        assert especificacao and especificacao.loader
+        modulo = importlib.util.module_from_spec(especificacao)
+        especificacao.loader.exec_module(modulo)
+        destino = modulo.exportar("p3-sql-analitico-ecommerce", tmp_path)
+        assert (destino / "publico" / "index.html").exists()
+        assert (destino / "publico" / "estilo.css").exists()
+        assert list((destino / "publico" / "fontes").glob("*.woff2"))
+        assert (destino / "vercel.json").read_text(encoding="utf-8") == (
+            SITE / "vercel.json"
+        ).read_text(encoding="utf-8")
 
 
 def test_fontes_tem_licenca_ao_lado():

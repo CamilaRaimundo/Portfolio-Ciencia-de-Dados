@@ -13,7 +13,7 @@ from typing import Any
 
 from gerador import formato as f
 from gerador import graficos as g
-from gerador.dados import REPOSITORIO, Projeto
+from gerador.dados import CONTA, SITE_PRINCIPAL, Projeto
 
 LINKEDIN = "https://www.linkedin.com/in/camila-pereira-raimundo"
 CSP = (
@@ -22,7 +22,29 @@ CSP = (
 )
 
 
-def _projeto(p: Projeto) -> str:
+RODAPE = (
+    "Dados reais: ONS, Dados Abertos (CC BY); State of Data Brazil, Data Hackers e "
+    "Bain &amp; Company (CC BY-NC-SA 4.0). Fontes tipográficas Atkinson Hyperlegible "
+    "Next e IBM Plex Mono, licença SIL OFL 1.1."
+)
+
+
+def _cabeca(titulo: str, descricao: str) -> str:
+    return f"""<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="{CSP}">
+<meta name="referrer" content="no-referrer">
+<title>{escape(titulo)}</title>
+<meta name="description" content="{escape(descricao)}">
+<link rel="preload" href="fontes/atkinson-hyperlegible-next-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+</head>"""
+
+
+def _projeto(p: Projeto, *, na_vitrine: bool = True) -> str:
     numeros = "".join(
         f'<div class="numero"><dt>{escape(n.valor)}</dt><dd>{escape(n.legenda)}</dd></div>'
         for n in p.numeros
@@ -32,6 +54,11 @@ def _projeto(p: Projeto) -> str:
     )
     ferramentas = "".join(f"<li>{escape(x)}</li>" for x in p.ferramentas)
     selo = "selo reais" if p.selo == "Dados reais" else "selo"
+    site = (
+        f'<a class="botao" href="{escape(p.site)}">Site do {escape(p.codigo)}</a> '
+        if na_vitrine
+        else ""
+    )
     return f"""
 <article class="projeto" id="{p.codigo.lower()}" aria-labelledby="titulo-{p.codigo.lower()}">
   <div class="projeto-texto">
@@ -42,7 +69,7 @@ def _projeto(p: Projeto) -> str:
     <dl class="numeros">{numeros}</dl>
     <p class="achado">{escape(p.achado)}</p>
     <ul class="ferramentas" aria-label="Ferramentas">{ferramentas}</ul>
-    <p><a class="link" href="{escape(p.link)}">Ler o {escape(p.codigo)} no GitHub</a></p>
+    <p class="acoes">{site}<a class="link" href="{escape(p.link)}">Código do {escape(p.codigo)} no GitHub</a></p>
   </div>
   <figure class="projeto-grafico">
     {p.grafico}
@@ -79,18 +106,11 @@ def montar(projetos: Sequence[Projeto], degraus: Sequence[dict[str, Any]]) -> st
         f'<li><a href="#{p.codigo.lower()}"><span class="codigo">{escape(p.codigo)}</span> {escape(p.titulo)}</a></li>'
         for p in projetos
     )
-    return f"""<!doctype html>
-<html lang="pt-BR">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="{CSP}">
-<meta name="referrer" content="no-referrer">
-<title>Camila Pereira Raimundo | BI e ciência de dados</title>
-<meta name="description" content="Onze projetos de BI e ciência de dados, com os números que cada um mediu.">
-<link rel="preload" href="fontes/atkinson-hyperlegible-next-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="estilo.css">
-</head>
+    cabeca = _cabeca(
+        "Camila Pereira Raimundo | BI e ciência de dados",
+        "Onze projetos de BI e ciência de dados, com os números que cada um mediu.",
+    )
+    return f"""{cabeca}
 <body>
 {g.quadricula()}
 <a class="pular" href="#conteudo">Pular para os projetos</a>
@@ -99,7 +119,7 @@ def montar(projetos: Sequence[Projeto], degraus: Sequence[dict[str, Any]]) -> st
     <h1>Camila Pereira Raimundo</h1>
     <p class="subtitulo">Dados, do SQL ao modelo. BI agora, ciência de dados a seguir.</p>
     <p class="apresentacao">Onze projetos com dado simulado ou público, cada um com teste, guia de estudo e os números que ele mediu de verdade. Os gráficos abaixo são gerados dos resultados de cada projeto, sem número digitado à mão.</p>
-    <p class="acoes"><a class="botao" href="{REPOSITORIO}">Ver os projetos no GitHub</a> <a class="link" href="{LINKEDIN}">LinkedIn</a></p>
+    <p class="acoes"><a class="botao" href="{CONTA}">Ver os projetos no GitHub</a> <a class="link" href="{LINKEDIN}">LinkedIn</a></p>
   </div>
 </header>
 <main id="conteudo">
@@ -127,7 +147,39 @@ def montar(projetos: Sequence[Projeto], degraus: Sequence[dict[str, Any]]) -> st
   </section>
 </main>
 <footer class="faixa rodape">
-  <p>Dados reais: ONS, Dados Abertos (CC BY); State of Data Brazil, Data Hackers e Bain &amp; Company (CC BY-NC-SA 4.0). Fontes tipográficas Atkinson Hyperlegible Next e IBM Plex Mono, licença SIL OFL 1.1.</p>
+  <p>{RODAPE}</p>
+</footer>
+</body>
+</html>
+"""
+
+
+def montar_projeto(p: Projeto) -> str:
+    """Site próprio de um projeto: o mesmo bloco da vitrine, com cabeçalho seu."""
+    cabeca = _cabeca(
+        f"{p.codigo}. {p.titulo} | Camila Pereira Raimundo",
+        f"{p.titulo}: {p.pergunta}",
+    )
+    trilha = "BI" if p.trilha == "BI" else "ciência de dados"
+    return f"""{cabeca}
+<body>
+{g.quadricula()}
+<a class="pular" href="#conteudo">Pular para o projeto</a>
+<header class="topo">
+  <div class="faixa">
+    <p class="subtitulo">Portfólio de BI e ciência de dados, trilha de {escape(trilha)}</p>
+    <h1>{escape(p.codigo)}. {escape(p.titulo)}</h1>
+    <p class="apresentacao">Projeto de Camila Pereira Raimundo. O gráfico e os números abaixo são gerados do resultado que o próprio projeto gravou ao rodar, sem número digitado à mão.</p>
+    <p class="acoes"><a class="botao" href="{escape(p.link)}">Ver o código no GitHub</a> <a class="link" href="{SITE_PRINCIPAL}">Todos os projetos</a> <a class="link" href="{LINKEDIN}">LinkedIn</a></p>
+  </div>
+</header>
+<main id="conteudo">
+  <section class="faixa" aria-label="Projeto">
+    {_projeto(p, na_vitrine=False)}
+  </section>
+</main>
+<footer class="faixa rodape">
+  <p>{RODAPE}</p>
 </footer>
 </body>
 </html>
