@@ -19,7 +19,7 @@
 
 - **Referência física ou cultural:** o caderno de medição em papel milimetrado da iniciação científica em energia solar, onde a medida é anotada à mão, o gráfico é riscado sobre a quadrícula e a caneta azul circula o ponto que importa.
 - **Assinatura:** o gráfico de cada projeto desenhado sobre a quadrícula de 1 e 5 mm, com a série do achado em tinta azul e a anotação ao pé.
-- **Ficou de fora, de propósito:** grade de cartões iguais (o projeto é uma entrada de caderno, separada por linha); número gigante abrindo a página; fundo creme com serifada; fundo quase preto com acento neon e o painel de usina, que seria o óbvio para o P7; gradiente; ícone e emoji.
+- **Ficou de fora, de propósito:** grade de cartões iguais (o projeto é uma entrada de caderno, separada por linha); número gigante abrindo a página; fundo creme com serifada; fundo quase preto com acento neon e o painel de usina, que seria o óbvio para o Energia Solar; gradiente; ícone e emoji.
 
 Três direções foram consideradas:
 

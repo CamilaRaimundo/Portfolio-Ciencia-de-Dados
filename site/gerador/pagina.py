@@ -54,22 +54,17 @@ def _projeto(p: Projeto, *, na_vitrine: bool = True) -> str:
     )
     ferramentas = "".join(f"<li>{escape(x)}</li>" for x in p.ferramentas)
     selo = "selo reais" if p.selo == "Dados reais" else "selo"
-    site = (
-        f'<a class="botao" href="{escape(p.site)}">Site do {escape(p.codigo)}</a> '
-        if na_vitrine
-        else ""
-    )
+    site = f'<a class="botao" href="{escape(p.site)}">Site do projeto</a> ' if na_vitrine else ""
     return f"""
-<article class="projeto" id="{p.codigo.lower()}" aria-labelledby="titulo-{p.codigo.lower()}">
+<article class="projeto" id="{p.pasta.lower()}" aria-labelledby="titulo-{p.pasta.lower()}">
   <div class="projeto-texto">
-    <p class="codigo">{escape(p.codigo)}</p>
-    <h3 id="titulo-{p.codigo.lower()}">{escape(p.titulo)}</h3>
+    <h3 id="titulo-{p.pasta.lower()}">{escape(p.titulo)}</h3>
     <p class="pergunta">{escape(p.pergunta)}</p>
     <p><span class="{selo}">{escape(p.selo)}</span> <span class="fonte">{escape(p.fonte)}</span></p>
     <dl class="numeros">{numeros}</dl>
     <p class="achado">{escape(p.achado)}</p>
     <ul class="ferramentas" aria-label="Ferramentas">{ferramentas}</ul>
-    <p class="acoes">{site}<a class="link" href="{escape(p.link)}">Código do {escape(p.codigo)} no GitHub</a></p>
+    <p class="acoes">{site}<a class="link" href="{escape(p.link)}">Código no GitHub</a></p>
   </div>
   <figure class="projeto-grafico">
     {p.grafico}
@@ -92,7 +87,7 @@ def _trilha(degraus: Sequence[dict[str, Any]]) -> str:
     return f"""
 <div class="tabela-rolagem">
   <table class="trilha">
-    <caption>Mediana salarial mensal estimada, State of Data 2025/26 (P8)</caption>
+    <caption>Mediana salarial mensal estimada, State of Data 2025/26 (projeto Mercado de Dados no Brasil)</caption>
     <thead><tr><th scope="col">Degrau</th><th scope="col">Mediana</th><th scope="col">IC 95%</th><th scope="col">Respostas</th></tr></thead>
     <tbody>{itens}</tbody>
   </table>
@@ -100,15 +95,14 @@ def _trilha(degraus: Sequence[dict[str, Any]]) -> str:
 
 
 def montar(projetos: Sequence[Projeto], degraus: Sequence[dict[str, Any]]) -> str:
-    bi = "".join(_projeto(p) for p in projetos if p.trilha == "BI")
+    analise = "".join(_projeto(p) for p in projetos if p.trilha == "Análise e engenharia de dados")
     ciencia = "".join(_projeto(p) for p in projetos if p.trilha == "Ciência de Dados")
     indice = "".join(
-        f'<li><a href="#{p.codigo.lower()}"><span class="codigo">{escape(p.codigo)}</span> {escape(p.titulo)}</a></li>'
-        for p in projetos
+        f'<li><a href="#{p.pasta.lower()}">{escape(p.titulo)}</a></li>' for p in projetos
     )
     cabeca = _cabeca(
-        "Camila Pereira Raimundo | BI e ciência de dados",
-        "Onze projetos de BI e ciência de dados, com os números que cada um mediu.",
+        "Camila Pereira Raimundo | Cientista de Dados",
+        "Onze projetos de ciência de dados, com os números que cada um mediu.",
     )
     return f"""{cabeca}
 <body>
@@ -117,7 +111,7 @@ def montar(projetos: Sequence[Projeto], degraus: Sequence[dict[str, Any]]) -> st
 <header class="topo">
   <div class="faixa">
     <h1>Camila Pereira Raimundo</h1>
-    <p class="subtitulo">Dados, do SQL ao modelo. BI agora, ciência de dados a seguir.</p>
+    <p class="subtitulo">Cientista de Dados. Do SQL ao modelo em produção.</p>
     <p class="apresentacao">Onze projetos com dado simulado ou público, cada um com teste, guia de estudo e os números que ele mediu de verdade. Os gráficos abaixo são gerados dos resultados de cada projeto, sem número digitado à mão.</p>
     <p class="acoes"><a class="botao" href="{CONTA}">Ver os projetos no GitHub</a> <a class="link" href="{LINKEDIN}">LinkedIn</a></p>
   </div>
@@ -125,24 +119,19 @@ def montar(projetos: Sequence[Projeto], degraus: Sequence[dict[str, Any]]) -> st
 <main id="conteudo">
   <nav class="faixa indice" aria-label="Índice dos projetos">
     <h2>Índice</h2>
-    <ol>{indice}<li><a href="#carreira"><span class="codigo">→</span> Carreira</a></li></ol>
+    <ol>{indice}<li><a href="#carreira">Mercado de dados</a></li></ol>
   </nav>
   <section class="faixa" aria-labelledby="trilha-bi">
-    <h2 id="trilha-bi">Trilha de BI</h2>
-    {bi}
+    <h2 id="trilha-bi">Análise e engenharia de dados</h2>
+    {analise}
   </section>
   <section class="faixa" aria-labelledby="trilha-ciencia">
-    <h2 id="trilha-ciencia">Trilha de ciência de dados</h2>
+    <h2 id="trilha-ciencia">Ciência de dados</h2>
     {ciencia}
   </section>
   <section class="faixa carreira" id="carreira" aria-labelledby="titulo-carreira">
-    <h2 id="titulo-carreira">Carreira</h2>
-    <ol class="passos">
-      <li><strong>Hoje:</strong> programadora, com suporte em SQL e automação (RPA).</li>
-      <li><strong>Próximo passo:</strong> analista de BI, com modelagem, DAX e warehouse.</li>
-      <li><strong>Depois:</strong> cientista de dados, com experimento, modelo em produção e série temporal.</li>
-    </ol>
-    <p>O plano tem número. Pela pesquisa State of Data, que o P8 analisa, este é o caminho em salário:</p>
+    <h2 id="titulo-carreira">Mercado de dados</h2>
+    <p>Quanto se ganha em cada degrau da área, pela pesquisa State of Data que o projeto Mercado de Dados no Brasil analisa:</p>
     {_trilha(degraus)}
   </section>
 </main>
@@ -157,18 +146,17 @@ def montar(projetos: Sequence[Projeto], degraus: Sequence[dict[str, Any]]) -> st
 def montar_projeto(p: Projeto) -> str:
     """Site próprio de um projeto: o mesmo bloco da vitrine, com cabeçalho seu."""
     cabeca = _cabeca(
-        f"{p.codigo}. {p.titulo} | Camila Pereira Raimundo",
+        f"{p.titulo} | Camila Pereira Raimundo",
         f"{p.titulo}: {p.pergunta}",
     )
-    trilha = "BI" if p.trilha == "BI" else "ciência de dados"
     return f"""{cabeca}
 <body>
 {g.quadricula()}
 <a class="pular" href="#conteudo">Pular para o projeto</a>
 <header class="topo">
   <div class="faixa">
-    <p class="subtitulo">Portfólio de BI e ciência de dados, trilha de {escape(trilha)}</p>
-    <h1>{escape(p.codigo)}. {escape(p.titulo)}</h1>
+    <p class="subtitulo">Portfólio de Ciência de Dados, {escape(p.trilha.lower())}</p>
+    <h1>{escape(p.titulo)}</h1>
     <p class="apresentacao">Projeto de Camila Pereira Raimundo. O gráfico e os números abaixo são gerados do resultado que o próprio projeto gravou ao rodar, sem número digitado à mão.</p>
     <p class="acoes"><a class="botao" href="{escape(p.link)}">Ver o código no GitHub</a> <a class="link" href="{SITE_PRINCIPAL}">Todos os projetos</a> <a class="link" href="{LINKEDIN}">LinkedIn</a></p>
   </div>

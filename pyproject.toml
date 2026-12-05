@@ -6,7 +6,7 @@
 [project]
 name = "portfolio-dados"
 version = "1.0.0"
-description = "Vitrine do portfólio de BI e ciência de dados de Camila Pereira Raimundo"
+description = "Vitrine do Portfólio de Ciência de Dados de Camila Pereira Raimundo"
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
 authors = [{ name = "Camila Pereira Raimundo", email = "camilaapereira.r@gmail.com" }]

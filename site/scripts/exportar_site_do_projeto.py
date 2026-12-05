@@ -2,7 +2,7 @@
 
 Uso, dentro de `site/`, depois de `uv run python -m gerador`:
 
-    uv run python scripts/exportar_site_do_projeto.py p3-sql-analitico-ecommerce ../../p3-sql-analitico-ecommerce
+    uv run python scripts/exportar_site_do_projeto.py SQL-Analitico-Ecommerce ../../SQL-Analitico-Ecommerce
 
 Grava em `<repositório>/site/`:
 
@@ -29,7 +29,7 @@ Página estática publicada na Vercel em {endereco}, com a `main` como
 produção e a `develop` como prévia.
 
 Não edite esta pasta à mão. A página é gerada pelo site do portfólio, em
-[portfolio-dados/site](https://github.com/CamilaRaimundo/portfolio-dados/tree/main/site),
+[portfolio-dados/site](https://github.com/CamilaRaimundo/Portfolio-Ciencia-de-Dados/tree/main/site),
 a partir do `resultados/resultados.json` que este projeto grava: nenhum número
 é digitado. Sem script, com CSP fechada e os cabeçalhos de segurança do
 `vercel.json`.
@@ -50,8 +50,7 @@ def exportar(pasta: str, repositorio: Path) -> Path:
     for fonte in (SITE / "publico" / "fontes").iterdir():
         shutil.copyfile(fonte, publico / "fontes" / fonte.name)
     shutil.copyfile(SITE / "vercel.json", destino / "vercel.json")
-    codigo = pasta.split("-", 1)[0]
-    endereco = f"https://camila-raimundo-{codigo}.vercel.app"
+    endereco = f"https://{pasta.lower()}.vercel.app"
     (destino / "README.md").write_text(
         LEIA_ME.format(endereco=endereco), encoding="utf-8", newline="\n"
     )

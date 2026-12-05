@@ -5,16 +5,16 @@ No ar em [camila-raimundo.vercel.app](https://camila-raimundo.vercel.app).
 Gera duas coisas, em Python, a partir do que cada projeto mediu (nenhum
 número é digitado no HTML):
 
-- a **vitrine**, uma página com os onze projetos e o plano de carreira;
+- a **vitrine**, uma página com os onze projetos e o mercado de dados;
 - o **site de cada projeto**, uma página própria publicada a partir do
-  repositório dele, em `camila-raimundo-p1.vercel.app` até
-  `camila-raimundo-p11.vercel.app`.
+  repositório dele, em `mis-recuperacao-de-credito.vercel.app` até
+  `robo-de-conciliacao.vercel.app`.
 
 ## Como funciona
 
 ```mermaid
 flowchart LR
-    GH[main de cada repositório<br/>resultados.json, tabela do P2, medição do P3] --> D[scripts/sincronizar_resultados.py<br/>cópia em dados/]
+    GH[main de cada repositório<br/>resultados.json, tabela do Relatório Gerencial em Excel, medição do SQL Analítico] --> D[scripts/sincronizar_resultados.py<br/>cópia em dados/]
     D --> G[gerador/dados.py<br/>lê e confere]
     G --> S[gerador/graficos.py<br/>SVG na quadrícula]
     T[src/styles/tokens.css<br/>+ site.css] --> P[publico/estilo.css]

@@ -27,21 +27,21 @@ LIMITE_DE_BYTES = 2 * 1024 * 1024
 TEMPO_LIMITE = 20
 
 RESULTADOS = [
-    "p1-mis-recuperacao-credito",
-    "p4-analytics-engineering-dbt",
-    "p5-propensao-pagamento",
-    "p6-teste-ab-mensagens",
-    "p7-previsao-energia-solar",
-    "p8-mercado-de-dados",
-    "p9-orquestracao-dagster",
-    "p10-assistente-dados-rag",
-    "p11-robo-conciliacao",
+    "MIS-Recuperacao-de-Credito",
+    "Analytics-Engineering-dbt",
+    "Propensao-a-Pagamento",
+    "Teste-AB-de-Mensagens",
+    "Previsao-Energia-Solar",
+    "Mercado-de-Dados",
+    "Orquestracao-com-Dagster",
+    "Assistente-de-Dados-RAG",
+    "Robo-de-Conciliacao",
 ]
 OUTROS = [
-    ("p2-relatorio-gerencial-excel", "docs/valores_esperados.csv"),
-    ("p3-sql-analitico-ecommerce", "docs/otimizacao.md"),
+    ("Relatorio-Gerencial-Excel", "docs/valores_esperados.csv"),
+    ("SQL-Analitico-Ecommerce", "docs/otimizacao.md"),
 ]
-PASTA_DE_CONSULTAS = ("p3-sql-analitico-ecommerce", "sql/consultas")
+PASTA_DE_CONSULTAS = ("SQL-Analitico-Ecommerce", "sql/consultas")
 
 
 def _baixar(url: str) -> bytes:
