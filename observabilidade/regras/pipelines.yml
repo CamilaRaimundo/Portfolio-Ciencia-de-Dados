@@ -1,0 +1,38 @@
+# Alertas das execuções de pipeline e de modelo (P1 a P8).
+#
+# O alerta mais útil de dados é o de "não rodou": pipeline parado não dá erro
+# nenhum, só deixa o painel com número velho. O marco de sucesso fica num
+# arquivo separado, então uma falha não apaga a data do último sucesso.
+
+groups:
+  - name: pipelines
+    rules:
+      - alert: PipelineNaoRodou
+        # Rotina diária: 26 horas dá folga de duas horas para atraso normal.
+        expr: time() - pipeline_ultimo_sucesso_timestamp_segundos > 26 * 3600
+        labels:
+          severidade: chamado
+        annotations:
+          resumo: "{{ $labels.projeto }}/{{ $labels.etapa }} sem sucesso há mais de 26 horas"
+          runbook: "observabilidade/README.md#pipeline-nao-rodou"
+
+      - alert: PipelineFalhou
+        expr: pipeline_ultima_execucao_timestamp_segundos{status="falha"} > on(projeto, etapa) group_left pipeline_ultimo_sucesso_timestamp_segundos
+        labels:
+          severidade: chamado
+        annotations:
+          resumo: "Última execução de {{ $labels.projeto }}/{{ $labels.etapa }} falhou"
+          runbook: "observabilidade/README.md#pipeline-falhou"
+
+      - alert: PipelineRejeicaoAlta
+        # Mais de 5% das linhas lidas rejeitadas indica mudança na origem.
+        expr: |
+          sum by (projeto, etapa) (pipeline_linhas_rejeitadas)
+          /
+          sum by (projeto, etapa) (pipeline_linhas{tipo="lidas"})
+          > 0.05
+        labels:
+          severidade: chamado
+        annotations:
+          resumo: "{{ $labels.projeto }}/{{ $labels.etapa }} rejeitou mais de 5% das linhas"
+          runbook: "observabilidade/README.md#rejeicao-alta"

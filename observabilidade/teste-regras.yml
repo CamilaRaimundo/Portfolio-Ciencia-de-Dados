@@ -1,0 +1,56 @@
+# Teste das regras de alerta: promtool test rules observabilidade/teste-regras.yml
+rule_files:
+  - regras/pipelines.yml
+  - regras/slo-api.yml
+
+evaluation_interval: 1m
+
+tests:
+  # Último sucesso no instante zero: com 25 horas ainda não alerta; com 27, alerta.
+  - interval: 1h
+    input_series:
+      - series: 'pipeline_ultimo_sucesso_timestamp_segundos{projeto="p1",etapa="executar"}'
+        values: "0x30"
+    alert_rule_test:
+      - eval_time: 25h
+        alertname: PipelineNaoRodou
+        exp_alerts: []
+      - eval_time: 27h
+        alertname: PipelineNaoRodou
+        exp_alerts:
+          - exp_labels:
+              severidade: chamado
+              projeto: p1
+              etapa: executar
+            exp_annotations:
+              resumo: "p1/executar sem sucesso há mais de 26 horas"
+              runbook: "observabilidade/README.md#pipeline-nao-rodou"
+
+  # 10% de erro 5xx em tudo: acima de 14,4 x 0,5% = 7,2%, dispara a página.
+  - interval: 1m
+    input_series:
+      - series: 'propensao_requisicoes_total{rota="/v1/scores",status="200"}'
+        values: "0+90x120"
+      - series: 'propensao_requisicoes_total{rota="/v1/scores",status="500"}'
+        values: "0+10x120"
+    alert_rule_test:
+      - eval_time: 90m
+        alertname: PropensaoQueimaRapidaDoOrcamento
+        exp_alerts:
+          - exp_labels:
+              severidade: pagina
+            exp_annotations:
+              resumo: "API de score queimando o orçamento de erro 14x mais rápido que o permitido"
+              runbook: "p5-propensao-pagamento/docs/operacao.md#erro-5xx"
+
+  # 1% de erro: dentro do que a queima rápida tolera, não pagina.
+  - interval: 1m
+    input_series:
+      - series: 'propensao_requisicoes_total{rota="/v1/scores",status="200"}'
+        values: "0+99x120"
+      - series: 'propensao_requisicoes_total{rota="/v1/scores",status="500"}'
+        values: "0+1x120"
+    alert_rule_test:
+      - eval_time: 90m
+        alertname: PropensaoQueimaRapidaDoOrcamento
+        exp_alerts: []
