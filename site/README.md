@@ -40,7 +40,7 @@ uv run python -m gerador                          # vitrine e páginas dos proje
 node scripts/verificar-contraste.mjs              # 62 pares de cor, dois temas
 
 # site de um projeto, dentro do repositório dele
-uv run python scripts/exportar_site_do_projeto.py p3-sql-analitico-ecommerce ../../p3-sql-analitico-ecommerce
+uv run python scripts/exportar_site_do_projeto.py SQL-Analitico-Ecommerce ../../SQL-Analitico-Ecommerce
 ```
 
 Para ver: abrir `publico/index.html` no navegador.

@@ -26,6 +26,8 @@ RAIZ = Path(__file__).resolve().parents[1] / "dados"
 CONTA = "https://github.com/CamilaRaimundo"
 REPOSITORIO = f"{CONTA}/portfolio-dados"
 SITE_PRINCIPAL = "https://camila-raimundo.vercel.app"
+CIENCIA = "Ciência de Dados"
+ANALISE = "Análise e engenharia de dados"
 
 
 class FonteInvalida(ValueError):
@@ -104,7 +106,7 @@ def p1(raiz: Path) -> Projeto:
         codigo="P1",
         pasta=pasta,
         titulo="MIS de Recuperação de Crédito",
-        trilha="Análise e engenharia de dados",
+        trilha=ANALISE,
         pergunta="Quanto a carteira recupera, por qual canal, e onde o funil perde gente?",
         selo="Dados simulados",
         fonte="Gerador próprio com semente fixa",
@@ -151,7 +153,7 @@ def p2(raiz: Path) -> Projeto:
         codigo="P2",
         pasta=pasta,
         titulo="Relatório Gerencial em Excel",
-        trilha="Análise e engenharia de dados",
+        trilha=ANALISE,
         pergunta="Como fechar o mês em minutos quando cada arquivo chega de um jeito?",
         selo="Dados simulados",
         fonte="Distribuidora fictícia, calibrada contra demonstração pública do setor",
@@ -233,7 +235,7 @@ def p3(raiz: Path) -> Projeto:
         codigo="P3",
         pasta=pasta,
         titulo="SQL Analítico em E-commerce",
-        trilha="Análise e engenharia de dados",
+        trilha=ANALISE,
         pergunta="O que o SQL responde sobre vendas, entrega e recompra, e quando índice ajuda?",
         selo="Dados simulados",
         fonte="Esquema e proporções do dataset público da Olist (CC BY-NC-SA 4.0)",
@@ -263,7 +265,7 @@ def p3(raiz: Path) -> Projeto:
             (_ACENTOS.get(n, n), f"{f.decimal(a, 2)} ms para {f.decimal(d, 2)} ms")
             for n, a, d, _ in pontuais
         ],
-        ferramentas=["PostgreSQL", "DuckDB", "EXPLAIN ANALYZE", "índice"],
+        ferramentas=["PostgreSQL", "SQL Server (T-SQL)", "DuckDB", "EXPLAIN ANALYZE"],
     )
 
 
@@ -277,7 +279,7 @@ def p4(raiz: Path) -> Projeto:
         codigo="P4",
         pasta=pasta,
         titulo="Analytics Engineering com dbt",
-        trilha="Análise e engenharia de dados",
+        trilha=ANALISE,
         pergunta="Como transformar SQL num warehouse que outra pessoa consegue manter e confiar?",
         selo="Dados simulados",
         fonte="Base em escala do SQL Analítico, no esquema da Olist",
@@ -320,7 +322,7 @@ def p5(raiz: Path) -> Projeto:
         codigo="P5",
         pasta=pasta,
         titulo="Propensão a Pagamento",
-        trilha="Ciência de Dados",
+        trilha=CIENCIA,
         pergunta="Quem tem mais chance de pagar nos próximos 30 dias, e o modelo ganha da regra que já existe?",
         selo="Dados simulados",
         fonte="Carteira do MIS de Recuperação de Crédito, montada no ponto do tempo",
@@ -386,7 +388,7 @@ def p6(raiz: Path) -> Projeto:
         codigo="P6",
         pasta=pasta,
         titulo="Teste A/B de Mensagens",
-        trilha="Ciência de Dados",
+        trilha=CIENCIA,
         pergunta="Qual mensagem faz mais gente pagar, e como saber que o resultado não é sorte?",
         selo="Dados simulados",
         fonte="Experimento simulado com efeito verdadeiro conhecido",
@@ -398,7 +400,10 @@ def p6(raiz: Path) -> Projeto:
             ),
             Numero(f.percentual(espiada["horizonte_fixo"]), "olhando só no dia planejado"),
         ],
-        achado="SRM antes do resultado, Holm na decisão e o segmento como hipótese, nunca como decisão.",
+        achado=(
+            "Olhar o resultado todo dia multiplica o falso positivo por "
+            f"{f.decimal(espiada['espiada_diaria'] / espiada['horizonte_fixo'], 1)}."
+        ),
         grafico=g.pontos(
             itens,
             -limite,
@@ -431,7 +436,7 @@ def p7(raiz: Path) -> Projeto:
         codigo="P7",
         pasta=pasta,
         titulo="Previsão de Energia Solar no Nordeste",
-        trilha="Ciência de Dados",
+        trilha=CIENCIA,
         pergunta="Quanto da energia solar possível a rede deixou de usar, e dá para prever o dia seguinte?",
         selo="Dados reais",
         fonte="ONS, Dados Abertos, restrição por constrained-off fotovoltaico (CC BY)",
@@ -484,7 +489,7 @@ def p8(raiz: Path) -> Projeto:
         codigo="P8",
         pasta=pasta,
         titulo="Mercado de Dados no Brasil",
-        trilha="Ciência de Dados",
+        trilha=CIENCIA,
         pergunta="Quanto se ganha por cargo e senioridade, e isso cresceu acima da inflação?",
         selo="Dados reais",
         fonte="State of Data Brazil, Data Hackers e Bain & Company (CC BY-NC-SA 4.0)",
@@ -542,7 +547,7 @@ def p9(raiz: Path) -> Projeto:
         codigo="P9",
         pasta=pasta,
         titulo="Orquestração com Dagster",
-        trilha="Análise e engenharia de dados",
+        trilha=ANALISE,
         pergunta="Quem roda o quê, em que ordem, e o que acontece quando o dado de origem vem ruim?",
         selo="Dados simulados",
         fonte="Os mesmos pipelines do MIS de Recuperação de Crédito, do Analytics Engineering e da Propensão a Pagamento",
@@ -594,7 +599,7 @@ def p10(raiz: Path) -> Projeto:
         codigo="P10",
         pasta=pasta,
         titulo="Assistente de Dados com RAG",
-        trilha="Ciência de Dados",
+        trilha=CIENCIA,
         pergunta="Dá para perguntar sobre a documentação e ter resposta com fonte, sem inventar?",
         selo="Dados reais",
         fonte=f"Documentação do próprio portfólio, {f.inteiro(_campo(d, 'trechos'))} trechos",
@@ -648,7 +653,7 @@ def p11(raiz: Path) -> Projeto:
         codigo="P11",
         pasta=pasta,
         titulo="Robô de Conciliação (RPA)",
-        trilha="Análise e engenharia de dados",
+        trilha=ANALISE,
         pergunta="Como baixar 2 mil pagamentos num portal instável sem baixar nenhum duas vezes?",
         selo="Dados simulados",
         fonte="Lote e portal legado simulados, com falha aleatória",
@@ -682,19 +687,9 @@ def p11(raiz: Path) -> Projeto:
 
 
 def projetos(raiz: Path = RAIZ) -> list[Projeto]:
-    return [
-        p1(raiz),
-        p2(raiz),
-        p3(raiz),
-        p4(raiz),
-        p9(raiz),
-        p11(raiz),
-        p5(raiz),
-        p6(raiz),
-        p7(raiz),
-        p8(raiz),
-        p10(raiz),
-    ]
+    """Na ordem da vitrine: ciência de dados primeiro, depois análise e engenharia."""
+    ordem = (p5, p6, p7, p8, p10, p1, p3, p4, p9, p2, p11)
+    return [montar(raiz) for montar in ordem]
 
 
 def trilha_de_carreira(raiz: Path = RAIZ) -> list[dict[str, Any]]:

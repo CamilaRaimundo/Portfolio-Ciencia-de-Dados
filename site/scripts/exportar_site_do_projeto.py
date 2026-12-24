@@ -6,10 +6,13 @@ Uso, dentro de `site/`, depois de `uv run python -m gerador`:
 
 Grava em `<repositório>/site/`:
 
-- `publico/index.html`, a página do projeto que o gerador montou;
-- `publico/estilo.css` e `publico/fontes/`, os mesmos da vitrine;
+- `publico/`, com a página do projeto, a de erro 404, o `robots.txt`, o
+  `sitemap.xml` e a imagem de compartilhamento que o gerador montou;
+- o CSS, as fontes e os ícones, os mesmos da vitrine;
 - `vercel.json`, com os mesmos cabeçalhos de segurança da vitrine;
 - `README.md`, dizendo de onde a página vem.
+
+Grava também `<repositório>/docs/resultado.png`, a figura do README do projeto.
 
 A página não é editada no repositório do projeto: ela sai do gerador da
 vitrine, que lê os resultados que o projeto publicou.
@@ -36,24 +39,31 @@ a partir do `resultados/resultados.json` que este projeto grava: nenhum número
 """
 
 
+# O que a vitrine e os projetos têm em comum. A imagem de compartilhamento
+# (og.png) é de cada projeto e vem junto com a página dele.
+COMUNS = ("estilo.css", "favicon.svg", "favicon.ico", "apple-touch-icon.png")
+
+
 def exportar(pasta: str, repositorio: Path) -> Path:
-    pagina = SITE / "projetos" / pasta / "index.html"
-    if not pagina.exists():
-        raise FileNotFoundError(f"{pagina} não existe: rode `uv run python -m gerador` antes")
+    paginas = SITE / "projetos" / pasta
+    if not (paginas / "index.html").exists():
+        raise FileNotFoundError(f"{paginas} não existe: rode `uv run python -m gerador` antes")
     destino = repositorio / "site"
     publico = destino / "publico"
     if publico.exists():
         shutil.rmtree(publico)
-    (publico / "fontes").mkdir(parents=True)
-    shutil.copyfile(pagina, publico / "index.html")
-    shutil.copyfile(SITE / "publico" / "estilo.css", publico / "estilo.css")
-    for fonte in (SITE / "publico" / "fontes").iterdir():
-        shutil.copyfile(fonte, publico / "fontes" / fonte.name)
+    shutil.copytree(paginas, publico)
+    shutil.copytree(SITE / "publico" / "fontes", publico / "fontes")
+    for nome in COMUNS:
+        shutil.copyfile(SITE / "publico" / nome, publico / nome)
     shutil.copyfile(SITE / "vercel.json", destino / "vercel.json")
     endereco = f"https://{pasta.lower()}.vercel.app"
     (destino / "README.md").write_text(
         LEIA_ME.format(endereco=endereco), encoding="utf-8", newline="\n"
     )
+    documentos = repositorio / "docs"
+    documentos.mkdir(exist_ok=True)
+    shutil.copyfile(SITE / "figuras" / f"{pasta}.png", documentos / "resultado.png")
     return destino
 
 
