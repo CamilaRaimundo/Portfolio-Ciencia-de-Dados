@@ -2,8 +2,7 @@
 
 Mapa entre os requisitos que mais aparecem nas vagas de ciência de dados,
 análise de dados e engenharia de dados no Brasil e o arquivo dos repositórios
-do portfólio que mostra cada um funcionando. Serve para quem recruta conferir em minutos e para eu preparar
-entrevista pela vaga.
+do portfólio que mostra cada um funcionando. Serve para quem recruta conferir em minutos.
 
 **De onde vêm os requisitos:** leitura de vagas abertas no Brasil entre agosto
 e novembro de 2026 (Analista de BI pleno e sênior, Cientista de Dados pleno e
@@ -59,9 +58,9 @@ quase toda vaga da área, **forte** em boa parte, **diferencial** em poucas.
 | Orquestração (Airflow, Dagster, Prefect) | forte | [Orquestração com Dagster, assets, checagem bloqueante, retry, agenda, frescor](https://github.com/CamilaRaimundo/Orquestracao-com-Dagster) |
 | Qualidade de dado: contrato, unicidade, volume, frescor | forte | [MIS de Recuperação de Crédito com pandera](https://github.com/CamilaRaimundo/MIS-Recuperacao-de-Credito), [Analytics Engineering com testes do dbt](https://github.com/CamilaRaimundo/Analytics-Engineering-dbt), [Orquestração com Dagster](https://github.com/CamilaRaimundo/Orquestracao-com-Dagster) |
 | Pipeline idempotente e reprocessável | forte | [Orquestração com Dagster](https://github.com/CamilaRaimundo/Orquestracao-com-Dagster), [Robô de Conciliação, chave de idempotência](https://github.com/CamilaRaimundo/Robo-de-Conciliacao/blob/main/src/robo_conciliacao/domain/item.py) |
-| CI/CD e Git | forte | CI em cada um dos 13 repositórios, com `main` (produção) e `develop` (teste) e merge só por pull request com CI verde: [SQL Analítico, com PostgreSQL e SQL Server reais](https://github.com/CamilaRaimundo/SQL-Analitico-Ecommerce/blob/main/.github/workflows/ci.yml), [Propensão a Pagamento, com imagem, SBOM e infraestrutura](https://github.com/CamilaRaimundo/Propensao-a-Pagamento/blob/main/.github/workflows/ci.yml), [deploy por OIDC](https://github.com/CamilaRaimundo/Propensao-a-Pagamento/blob/main/.github/workflows/deploy-api.yml) |
+| CI/CD e Git | forte | CI em cada um dos 13 repositórios, com `main` (produção) e `develop` (homologação) e merge só por pull request com CI verde: [SQL Analítico, com PostgreSQL e SQL Server reais](https://github.com/CamilaRaimundo/SQL-Analitico-Ecommerce/blob/main/.github/workflows/ci.yml), [Propensão a Pagamento, com imagem, SBOM e infraestrutura](https://github.com/CamilaRaimundo/Propensao-a-Pagamento/blob/main/.github/workflows/ci.yml), [deploy por OIDC](https://github.com/CamilaRaimundo/Propensao-a-Pagamento/blob/main/.github/workflows/deploy-api.yml) |
 | Docker | forte | [imagem da API endurecida](https://github.com/CamilaRaimundo/Propensao-a-Pagamento/blob/main/Dockerfile), [compose com PostgreSQL e SQL Server](https://github.com/CamilaRaimundo/SQL-Analitico-Ecommerce/blob/main/docker-compose.yml) |
-| Observabilidade: log estruturado, métrica, alerta | forte | [módulo comum e regras do Prometheus](https://github.com/CamilaRaimundo/Portfolio-Ciencia-de-Dados/tree/main/observabilidade) |
+| Observabilidade: log estruturado, métrica, alerta | forte | [painel e alertas dos pipelines](https://github.com/CamilaRaimundo/Portfolio-Ciencia-de-Dados/tree/main/observabilidade), [painel, SLO e fumaça da API](https://github.com/CamilaRaimundo/Propensao-a-Pagamento/tree/main/observabilidade) |
 | LGPD e governança | forte em banco e cobrança | [MIS de Recuperação de Crédito, LGPD](https://github.com/CamilaRaimundo/MIS-Recuperacao-de-Credito/blob/main/docs/lgpd.md), [Propensão a Pagamento, ameaças e privacidade](https://github.com/CamilaRaimundo/Propensao-a-Pagamento/blob/main/docs/ameacas.md) |
 
 ## O que não está aqui, e por quê

@@ -43,15 +43,15 @@ cada projeto instala do GitHub por versão.
 | --- | --- |
 | [site](site) | gerador do site: a vitrine e a página de cada projeto, sem número digitado à mão |
 | [docs/vagas-e-projetos.md](docs/vagas-e-projetos.md) | o que as vagas de dados pedem, e o arquivo que prova cada item |
-| [observabilidade](observabilidade) | regras de alerta do Prometheus para a API de propensão e para os pipelines, testadas |
+| [observabilidade](observabilidade) | painel no Grafana e alertas do Prometheus para os pipelines, testados com a pilha no ar |
 
 ## O que vale para todos
 
-- **Teste em tudo.** 2.210 testes rápidos nos 12 repositórios de código, mais
+- **Teste em tudo.** 2.215 testes rápidos nos 12 repositórios de código, mais
   os de integração com bancos reais em contêiner (8 do MIS de Recuperação de
   Crédito e 101 do SQL Analítico com PostgreSQL, 86 do SQL Analítico com SQL
   Server), o `dbt build` com 92 nós, os 15 da infraestrutura com provider
-  simulado e os 47 do gerador do site.
+  simulado e os 63 do gerador do site.
 - **Tipagem estrita** (`mypy --strict`) e `ruff` em todo projeto.
 - **Número com origem.** Dado simulado leva o selo "Dados simulados" e
   semente fixa; dado real tem fonte, licença, data de acesso e hash do
@@ -59,22 +59,25 @@ cada projeto instala do GitHub por versão.
 - **Observabilidade.** Todo pipeline grava log JSON com id de execução e
   métricas Prometheus; a API tem métricas RED, trace e SLO com alerta por
   taxa de queima ([observabilidade](observabilidade)).
-- **Guia de estudo** em cada projeto, com as perguntas de entrevista e as
-  respostas que o próprio projeto sustenta.
+- **Guia de estudo** em cada projeto, com as decisões do projeto e o porquê
+  de cada uma.
 - **Resultado ruim também aparece**: o LightGBM da previsão solar quase
   empata com a persistência, e o README diz isso.
 
 ## Como cada repositório trabalha
 
-- Duas branches: `develop` (teste) e `main` (produção). A `main` só recebe
+- Duas branches: `develop` (homologação) e `main` (produção). A `main` só recebe
   pull request vindo da `develop`, com o CI verde. As duas são protegidas
   contra exclusão e reescrita de histórico.
 - CI em todo push e pull request: lint, formato, tipos e testes com cobertura;
-  gitleaks no histórico inteiro, `pip-audit` sobre o lock, Semgrep e Bandit;
+  gitleaks no histórico inteiro, OSV-Scanner e `pip-audit` sobre o lock,
+  Semgrep, Bandit e CodeQL;
   actionlint e zizmor sobre os próprios workflows. Os projetos com banco sobem
   PostgreSQL e SQL Server em contêiner; a API de propensão também constrói a
-  imagem com hadolint, SBOM e Grype, e testa a infraestrutura com OpenTofu e
-  Trivy.
+  imagem com hadolint, SBOM e Grype, sobe a pilha com Prometheus e Grafana,
+  passa a varredura ativa do OWASP ZAP na API e testa a infraestrutura com
+  OpenTofu e Trivy.
+- Todo site passa pelo OWASP ZAP toda semana, em produção.
 - Actions fixadas por SHA, toda ferramenta baixada com hash conferido e
   permissão só de leitura. Os alertas de segurança do GitHub ficam ligados.
 - Cada site sai na Vercel, sem script e com CSP, HSTS e demais cabeçalhos de
