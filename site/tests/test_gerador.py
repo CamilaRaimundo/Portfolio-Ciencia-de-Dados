@@ -269,3 +269,15 @@ class TestAcabamento:
 
     def test_ciencia_de_dados_vem_primeiro(self, pagina):
         assert pagina.index('id="trilha-ciencia"') < pagina.index('id="trilha-analise"')
+
+
+def test_site_manda_os_cabecalhos_de_seguranca():
+    regra = json.loads((SITE / "vercel.json").read_text(encoding="utf-8"))["headers"][0]
+    assert regra["source"] == "/(.*)"
+    enviados = {c["key"]: c["value"] for c in regra["headers"]}
+    assert "frame-ancestors 'none'" in enviados["Content-Security-Policy"]
+    assert "script-src 'none'" in enviados["Content-Security-Policy"]
+    assert enviados["X-Content-Type-Options"] == "nosniff"
+    assert enviados["Cross-Origin-Opener-Policy"] == "same-origin"
+    assert enviados["Cross-Origin-Embedder-Policy"] == "require-corp"
+    assert enviados["Cross-Origin-Resource-Policy"] == "same-origin"
