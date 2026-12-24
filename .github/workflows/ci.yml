@@ -1,10 +1,11 @@
-# Integração contínua de portfolio-dados.
+# Integração contínua de Portfolio-Ciencia-de-Dados.
 #
 # qualidade    lint, formato, mypy --strict e testes rápidos com cobertura
 # site         gerador, contraste dos tokens e nenhuma cor solta
-# alertas      regras do Prometheus checadas e testadas com promtool
-# seguranca    segredo no histórico
+# alertas      regras do Prometheus testadas e a pilha no ar com uma execução
 # workflows    actionlint e zizmor sobre os próprios workflows
+#
+# A segurança tem esteira própria, em seguranca.yml.
 #
 # Roda em todo push e pull request para main (produção) e develop (teste).
 # Toda ferramenta baixada tem versão fixa e hash conferido, e toda action
@@ -104,30 +105,11 @@ jobs:
       - name: Checar e testar as regras
         run: |
           docker run --rm --entrypoint promtool -v "$PWD/observabilidade:/obs:ro" --workdir /obs \
-            prom/prometheus:v3.16.0 check rules regras/slo-api.yml regras/pipelines.yml
+            prom/prometheus:v3.17.0 check rules regras/pipelines.yml
           docker run --rm --entrypoint promtool -v "$PWD/observabilidade:/obs:ro" --workdir /obs \
-            prom/prometheus:v3.16.0 test rules teste-regras.yml
-
-  seguranca:
-    name: Segredos, dependências e SAST
-    runs-on: ubuntu-24.04
-    timeout-minutes: 20
-    env:
-      GITLEAKS_VERSION: "8.30.1"
-      GITLEAKS_SHA256: "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb"
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          fetch-depth: 0
-          persist-credentials: false
-
-      - name: Segredo em todo o histórico (gitleaks com hash conferido)
-        run: |
-          arquivo="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
-          curl -fsSLo "$arquivo" "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/${arquivo}"
-          echo "${GITLEAKS_SHA256}  ${arquivo}" | sha256sum --check
-          tar -xzf "$arquivo" gitleaks
-          ./gitleaks git . --redact --no-banner --exit-code 1
+            prom/prometheus:v3.17.0 test rules teste-regras.yml
+      - name: Subir Prometheus e Grafana e conferir de ponta a ponta
+        run: bash observabilidade/fumaca.sh
 
   workflows:
     name: Segurança dos workflows (actionlint e zizmor)

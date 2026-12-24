@@ -7,17 +7,17 @@ e modelo têm execução.
 
 | Projeto | Comando medido | Log JSON | Métricas |
 | --- | --- | --- | --- |
-| P1 | `executar` | id da execução em toda linha | linhas lidas, gravadas e rejeitadas por motivo |
-| P2 | `fechar` | idem | linhas lidas e rejeitadas por data e valor |
-| P3 | `rodar` | idem | linhas devolvidas |
-| P4 | `construir` | idem | nós e avisos do dbt |
-| P5 | `treinar`, `monitorar` e a API | idem; a API ainda leva `trace_id` | linhas de treino, validação e teste; variáveis em alerta de drift; API com RED e prioridade |
-| P6 | `analisar` | idem | pessoas no experimento |
-| P7 | `analisar` | idem | linhas lidas e horas da série |
-| P8 | `analisar` | idem | respondentes |
-| P9 | cada asset (`carteira_cobranca`, `modelo_propensao`, `warehouse_ecommerce`) | idem; o Dagster guarda também os metadados de cada materialização | linhas de modelagem e nós do dbt |
-| P10 | `avaliar` | idem; a pergunta nunca vai para o log | trechos indexados |
-| P11 | `demonstrar`, `rodar` | idem; o log de evidência leva o id do item e o motivo, nunca o valor | itens por estado (feito, erro de negócio, erro de sistema) |
+| MIS de Recuperação de Crédito | `executar` | id da execução em toda linha | linhas lidas, gravadas e rejeitadas por motivo |
+| Relatório Gerencial em Excel | `fechar` | idem | linhas lidas e rejeitadas por data e valor |
+| SQL Analítico | `rodar` | idem | linhas devolvidas |
+| Analytics Engineering | `construir` | idem | nós e avisos do dbt |
+| Propensão a Pagamento | `treinar`, `monitorar` e a API | idem; a API ainda leva `trace_id` | linhas de treino, validação e teste; variáveis em alerta de drift; API com RED e prioridade |
+| Teste A/B de Mensagens | `analisar` | idem | pessoas no experimento |
+| Energia Solar | `analisar` | idem | linhas lidas e horas da série |
+| Mercado de Dados | `analisar` | idem | respondentes |
+| Orquestração com Dagster | cada asset (`carteira_cobranca`, `modelo_propensao`, `warehouse_ecommerce`) | idem; o Dagster guarda também os metadados de cada materialização | linhas de modelagem e nós do dbt |
+| Assistente com RAG | `avaliar` | idem; a pergunta nunca vai para o log | trechos indexados |
+| Robô de Conciliação | `demonstrar`, `rodar` | idem; o log de evidência leva o id do item e o motivo, nunca o valor | itens por estado (feito, erro de negócio, erro de sistema) |
 
 Toda execução grava, na pasta `PIPELINE_METRICAS_DIR` (padrão `metricas/`):
 
@@ -32,16 +32,18 @@ O módulo é `biblioteca-comum/src/shared/execucao.py`. Log em JSON com
 ## Subir localmente
 
 ```bash
-uv run python -m propensao chave        # dentro de p5-propensao-pagamento
-# copiar o hash para .env como PROPENSAO_CHAVES_SHA256=...
-docker compose --profile observabilidade up -d --build
-# Prometheus em http://localhost:9090 (regras em Status > Rules)
+# gravar as métricas de um projeto numa pasta (rodar no repositório dele)
+PIPELINE_METRICAS_DIR=/tmp/metricas uv run python -m mis_credito executar
+
+# neste repositório: painel em http://localhost:3001 e Prometheus em http://localhost:9091
+PIPELINE_METRICAS_DIR=/tmp/metricas docker compose -f observabilidade/docker-compose.yml up -d
 ```
 
 ## Alertas
 
 Regras em [`regras/`](regras/), checadas e testadas no CI com
-`promtool test rules teste-regras.yml`.
+`promtool test rules teste-regras.yml`. O mesmo job sobe a pilha com
+[`fumaca.sh`](fumaca.sh) e confere que o alerta dispara.
 
 ### Pipeline não rodou
 
@@ -71,4 +73,5 @@ a regra.
 
 ## SLO da API
 
-Ver [`p5-propensao-pagamento/docs/operacao.md`](https://github.com/CamilaRaimundo/Propensao-a-Pagamento/blob/main/docs/operacao.md).
+A API de propensão tem pilha, painel e regras de SLO próprios, no repositório
+dela. Ver [`docs/operacao.md`](https://github.com/CamilaRaimundo/Propensao-a-Pagamento/blob/main/docs/operacao.md).

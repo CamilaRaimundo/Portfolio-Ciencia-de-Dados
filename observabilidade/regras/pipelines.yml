@@ -1,4 +1,4 @@
-# Alertas das execuções de pipeline e de modelo (P1 a P8).
+# Alertas das execuções de pipeline e de modelo (MIS de Recuperação de Crédito a Mercado de Dados).
 #
 # O alerta mais útil de dados é o de "não rodou": pipeline parado não dá erro
 # nenhum, só deixa o painel com número velho. O marco de sucesso fica num
