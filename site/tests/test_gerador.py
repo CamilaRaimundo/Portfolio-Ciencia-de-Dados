@@ -13,7 +13,8 @@ import pytest
 from gerador import formato as f
 from gerador import graficos as g
 from gerador.__main__ import construir
-from gerador.dados import RAIZ, FonteInvalida, p5, projetos, trilha_de_carreira
+from gerador.conteudo import CONTEUDO
+from gerador.dados import RAIZ, FonteInvalida, Projeto, p5, projetos, trilha_de_carreira
 from gerador.pagina import montar_projeto
 
 SITE = Path(__file__).resolve().parents[1]
@@ -165,20 +166,25 @@ class TestGraficos:
 def test_publico_versionado_esta_atualizado(tmp_path):
     """O site do repositório é o que o gerador produz agora: nada desatualizado."""
     construir(tmp_path / "publico", tmp_path / "projetos")
-    for nome in ("index.html", "estilo.css"):
+    for nome in ("index.html", "404.html", "robots.txt", "sitemap.xml", "estilo.css"):
         novo = (tmp_path / "publico" / nome).read_text(encoding="utf-8")
         versionado = (SITE / "publico" / nome).read_text(encoding="utf-8")
         assert novo == versionado, f"rode `uv run python -m gerador` em site/: {nome} mudou"
     for p in projetos():
-        novo = (tmp_path / "projetos" / p.pasta / "index.html").read_text(encoding="utf-8")
-        versionado = (SITE / "projetos" / p.pasta / "index.html").read_text(encoding="utf-8")
-        assert novo == versionado, f"rode `uv run python -m gerador` em site/: {p.pasta} mudou"
+        for nome in ("index.html", "404.html", "robots.txt", "sitemap.xml"):
+            novo = (tmp_path / "projetos" / p.pasta / nome).read_text(encoding="utf-8")
+            versionado = (SITE / "projetos" / p.pasta / nome).read_text(encoding="utf-8")
+            assert novo == versionado, f"rode `uv run python -m gerador`: {p.pasta}/{nome} mudou"
+
+
+def _pagina_de(projeto: Projeto) -> str:
+    return montar_projeto(projeto, projetos()[0], projetos()[1])
 
 
 class TestSiteDeCadaProjeto:
     @pytest.mark.parametrize("projeto", projetos(), ids=lambda p: p.codigo)
     def test_pagina_propria_com_grafico_numeros_e_links(self, projeto):
-        html = montar_projeto(projeto)
+        html = _pagina_de(projeto)
         assert html.count('<svg class="grafico"') == 1
         assert "Ver os números do gráfico" in html
         assert f"https://github.com/CamilaRaimundo/{projeto.pasta}" in html
@@ -189,7 +195,7 @@ class TestSiteDeCadaProjeto:
 
     @pytest.mark.parametrize("projeto", projetos(), ids=lambda p: p.codigo)
     def test_pagina_propria_sem_script_com_csp_e_sem_travessao(self, projeto):
-        html = montar_projeto(projeto)
+        html = _pagina_de(projeto)
         leitor = _Contador()
         leitor.feed(html)
         assert not any(tag in {"script", "style"} for tag, _ in leitor.tags)
@@ -215,6 +221,8 @@ class TestSiteDeCadaProjeto:
         assert (destino / "publico" / "index.html").exists()
         assert (destino / "publico" / "estilo.css").exists()
         assert list((destino / "publico" / "fontes").glob("*.woff2"))
+        for nome in ("favicon.svg", "favicon.ico", "apple-touch-icon.png", "og.png", "404.html"):
+            assert (destino / "publico" / nome).exists(), nome
         assert (destino / "vercel.json").read_text(encoding="utf-8") == (
             SITE / "vercel.json"
         ).read_text(encoding="utf-8")
@@ -224,3 +232,40 @@ def test_fontes_tem_licenca_ao_lado():
     fontes = SITE / "publico" / "fontes"
     assert list(fontes.glob("*.woff2"))
     assert list(fontes.glob("LICENCA-*.txt"))
+
+
+class TestAcabamento:
+    """O que quebra sem dar erro: ícone, cartão de compartilhamento e texto."""
+
+    @pytest.mark.parametrize("projeto", projetos(), ids=lambda p: p.codigo)
+    def test_todo_projeto_tem_metodo_e_limites(self, projeto):
+        conteudo = CONTEUDO[projeto.pasta]
+        assert len(conteudo.metodo) >= 3
+        assert len(conteudo.limites) >= 2
+        html = _pagina_de(projeto)
+        assert "Como foi feito" in html and "Até onde vale" in html
+
+    def test_nao_sobra_conteudo_de_projeto_que_nao_existe(self):
+        assert set(CONTEUDO) == {p.pasta for p in projetos()}
+
+    def test_titulo_do_projeto_aparece_uma_vez_como_titulo(self):
+        for p in projetos():
+            assert _pagina_de(p).count(f">{escape(p.titulo)}</h") == 1, p.titulo
+
+    def test_icone_e_cartao_em_todas_as_paginas(self, pagina):
+        for html in [pagina, *(_pagina_de(p) for p in projetos())]:
+            assert 'rel="icon" href="/favicon.svg"' in html
+            assert 'property="og:image" content="https://' in html
+            assert 'rel="canonical"' in html
+
+    def test_imagem_de_compartilhamento_no_tamanho_certo(self):
+        imagens = [SITE / "publico" / "og.png"]
+        imagens += [SITE / "projetos" / p.pasta / "og.png" for p in projetos()]
+        for imagem in imagens:
+            dados = imagem.read_bytes()
+            assert dados[:8] == b"\x89PNG\r\n\x1a\n", imagem
+            largura, altura = (int.from_bytes(dados[i : i + 4], "big") for i in (16, 20))
+            assert (largura, altura) == (1200, 630), imagem
+
+    def test_ciencia_de_dados_vem_primeiro(self, pagina):
+        assert pagina.index('id="trilha-ciencia"') < pagina.index('id="trilha-analise"')

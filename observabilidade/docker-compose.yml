@@ -1,0 +1,83 @@
+# Painel local das execuções de pipeline: node_exporter lê os arquivos .prom,
+# Prometheus guarda e avalia os alertas, Grafana mostra.
+#
+#   PIPELINE_METRICAS_DIR=/caminho/das/metricas docker compose up -d
+#
+# A API de propensão tem pilha própria, no repositório dela.
+
+name: pipelines
+
+x-endurecido: &endurecido
+  read_only: true
+  cap_drop: [ALL]
+  security_opt:
+    - no-new-privileges:true
+  pids_limit: 256
+  restart: unless-stopped
+
+services:
+  node-exporter:
+    <<: *endurecido
+    image: prom/node-exporter:v1.13.1@sha256:7296504d4ada44b7d7ab4431e27e9f9900d8488f8d55842f4b12ae2704e16dfe
+    command:
+      - --collector.disable-defaults
+      - --collector.textfile
+      - --collector.textfile.directory=/metricas
+    volumes:
+      - ${PIPELINE_METRICAS_DIR:?informe a pasta dos arquivos .prom}:/metricas:ro
+    mem_limit: 64m
+
+  prometheus:
+    <<: *endurecido
+    image: prom/prometheus:v3.17.0@sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./regras:/etc/prometheus/regras:ro
+      - prometheus_dados:/prometheus
+    ports:
+      - "127.0.0.1:9091:9090"
+    healthcheck:
+      test: [CMD, wget, -q, -O, /dev/null, "http://127.0.0.1:9090/-/ready"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    mem_limit: 512m
+
+  grafana:
+    <<: *endurecido
+    image: grafana/grafana:13.4.1@sha256:5733544633c2af3000acf7cb689848aaa9a87f8562d15e3f27b3f0f1341263a7
+    depends_on:
+      prometheus:
+        condition: service_healthy
+    tmpfs:
+      - /tmp
+    environment:
+      # Só leitura, só na máquina local, sem senha padrão e sem enviar uso.
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_AUTH_DISABLE_LOGIN_FORM: "true"
+      GF_AUTH_BASIC_ENABLED: "false"
+      GF_SECURITY_DISABLE_INITIAL_ADMIN_CREATION: "true"
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+      GF_ANALYTICS_CHECK_FOR_PLUGIN_UPDATES: "false"
+      GF_PLUGINS_PREINSTALL_DISABLED: "true"
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /etc/grafana/paineis/pipelines.json
+    volumes:
+      - ./grafana/fontes:/etc/grafana/provisioning/datasources:ro
+      - ./grafana/provedores:/etc/grafana/provisioning/dashboards:ro
+      - ./grafana/paineis:/etc/grafana/paineis:ro
+      - grafana_dados:/var/lib/grafana
+    ports:
+      - "127.0.0.1:3001:3000"
+    healthcheck:
+      test: [CMD, wget, -q, -O, /dev/null, "http://127.0.0.1:3000/api/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+    mem_limit: 512m
+
+volumes:
+  prometheus_dados:
+  grafana_dados:

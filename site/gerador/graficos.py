@@ -159,7 +159,7 @@ def pontos(
     """
     if not itens or maximo <= minimo:
         raise ValueError("eixo inválido ou sem pontos")
-    esquerda, direita, linha, topo = MARGEM + 8, LARGURA - MARGEM - 8, 64, 36
+    esquerda, direita, linha, topo = MARGEM + 8, LARGURA - MARGEM - 8, 64, 12
     altura = topo + linha * len(itens) + (40 if anotacao else 12)
 
     def x(v: float) -> float:
@@ -168,11 +168,16 @@ def pontos(
     partes = []
     if referencia is not None:
         valor, texto = referencia
-        partes.append(
-            f'<line class="referencia" x1="{x(valor):.1f}" y1="{topo - 8}" '
-            f'x2="{x(valor):.1f}" y2="{altura - (36 if anotacao else 8)}"/>'
-        )
-        partes.append(_texto(x(valor) + 6, topo - 14, texto, "rotulo"))
+        # A referência aparece só na faixa dos pontos: inteira, ela cortava o
+        # rótulo escrito acima de cada linha.
+        partes += [
+            f'<line class="referencia" x1="{x(valor):.1f}" y1="{topo + i * linha + 26}" '
+            f'x2="{x(valor):.1f}" y2="{topo + i * linha + 54}"/>'
+            for i in range(len(itens))
+        ]
+        # A legenda fica ao lado do último traço, longe do rótulo de cima.
+        ultima = topo + (len(itens) - 1) * linha
+        partes.append(_texto(x(valor) + 8, ultima + 46, texto, "rotulo"))
     for i, ponto in enumerate(itens):
         y = topo + i * linha
         classe = "ponto destaque" if ponto.destaque else "ponto"
