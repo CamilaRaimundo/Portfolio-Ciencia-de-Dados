@@ -4,7 +4,7 @@ Uso, dentro de `site/`, com o Chrome ou o Edge instalado:
 
     uv run --with pillow python scripts/gerar_imagens.py
 
-Grava `publico/favicon.ico`, `publico/apple-touch-icon.png`, `publico/og.png`,
+Grava `publico/favicon.ico`, `publico/apple-touch-icon.png`, `publico/dados/og.png`,
 `projetos/<pasta>/og.png` e `figuras/<pasta>.png`, o gráfico que abre o README
 de cada projeto. A imagem de compartilhamento leva só o título e a pergunta do projeto,
 nunca um número: número muda quando o projeto roda de novo, e uma imagem velha
@@ -148,9 +148,9 @@ def main() -> None:
         cartao(
             "Camila Pereira Raimundo",
             "Cientista de Dados. Onze projetos, do SQL ao modelo em produção.",
-            "camila-raimundo.vercel.app",
+            "camila-raimundo.vercel.app/dados",
         ),
-        publico / "og.png",
+        publico / "dados" / "og.png",
         1200,
         630,
     )
