@@ -51,7 +51,7 @@ cada projeto instala do GitHub por versão.
   os de integração com bancos reais em contêiner (8 do MIS de Recuperação de
   Crédito e 101 do SQL Analítico com PostgreSQL, 86 do SQL Analítico com SQL
   Server), o `dbt build` com 92 nós, os 15 da infraestrutura com provider
-  simulado e os 68 do gerador do site.
+  simulado e os 69 do gerador do site.
 - **Tipagem estrita** (`mypy --strict`) e `ruff` em todo projeto.
 - **Número com origem.** Dado simulado leva o selo "Dados simulados" e
   semente fixa; dado real tem fonte, licença, data de acesso e hash do
