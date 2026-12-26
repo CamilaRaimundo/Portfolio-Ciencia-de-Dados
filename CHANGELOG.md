@@ -2,6 +2,17 @@
 
 O que mudou em cada publicação, da mais nova para a mais antiga.
 
+## 25/12/2026
+
+### Novo
+
+- Página inicial com visual novo: figuras de blocos que mudam conforme a área, um caso para resolver, telas dos projetos, experiência, segurança e contato.
+
+### Mudou
+
+- A vitrine dos projetos de dados passou para `/dados`, com os mesmos números e links.
+- O cabeçalho do site aceita script só da própria origem, para a página inicial. As páginas de dados seguem sem script.
+
 ## 24/12/2026
 
 ### Novo

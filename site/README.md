@@ -2,10 +2,15 @@
 
 No ar em [camila-raimundo.vercel.app](https://camila-raimundo.vercel.app).
 
-Gera duas coisas, em Python, a partir do que cada projeto mediu (nenhum
-número é digitado no HTML):
+A **página inicial** apresenta a trajetória inteira: projetos, experiência,
+segurança e contato. Ela é escrita à mão em `publico/` (`index.html`,
+`camila.css`, `inicio.css`, `inicio.js` e `pecas.js`).
 
-- a **vitrine**, uma página com os onze projetos e o mercado de dados;
+O resto é gerado em Python, a partir do que cada projeto mediu (nenhum número
+é digitado no HTML):
+
+- a **vitrine de dados**, em [`/dados`](https://camila-raimundo.vercel.app/dados),
+  com os onze projetos e o mercado de dados;
 - o **site de cada projeto**, uma página própria publicada a partir do
   repositório dele, em `mis-recuperacao-de-credito.vercel.app` até
   `robo-de-conciliacao.vercel.app`.
@@ -18,12 +23,14 @@ flowchart LR
     D --> G[gerador/dados.py<br/>lê e confere]
     G --> S[gerador/graficos.py<br/>SVG na quadrícula]
     T[src/styles/tokens.css<br/>+ site.css] --> P[publico/estilo.css]
-    G & S --> H[publico/index.html<br/>vitrine]
+    G & S --> H[publico/dados/index.html<br/>vitrine]
     G & S --> J[projetos/pasta/index.html<br/>página de cada projeto]
     J --> E[scripts/exportar_site_do_projeto.py<br/>site/ no repositório do projeto]
 ```
 
-- **Sem script.** A CSP é `script-src 'none'` e não há estilo inline.
+- **Nada inline.** A página inicial só aceita script do próprio site
+  (`script-src 'self'`); a vitrine e as páginas dos projetos não usam script
+  nenhum e declaram `script-src 'none'`.
 - **Tokens.** Cor só em `src/styles/tokens.css`, com contraste conferido por
   `scripts/verificar-contraste.mjs`. A identidade está em [DESIGN.md](DESIGN.md).
 - **Sincronia.** O teste `test_publico_versionado_esta_atualizado` falha se
@@ -43,7 +50,7 @@ node scripts/verificar-contraste.mjs              # 62 pares de cor, dois temas
 uv run python scripts/exportar_site_do_projeto.py SQL-Analitico-Ecommerce ../../SQL-Analitico-Ecommerce
 ```
 
-Para ver: abrir `publico/index.html` no navegador.
+Para ver: `python -m http.server -d publico` e abrir `localhost:8000`.
 
 ## Como testar
 
