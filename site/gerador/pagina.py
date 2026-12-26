@@ -14,7 +14,7 @@ from typing import Any
 from gerador import formato as f
 from gerador import graficos as g
 from gerador.conteudo import CONTEUDO
-from gerador.dados import ANALISE, CIENCIA, CONTA, SITE_PRINCIPAL, Projeto
+from gerador.dados import ANALISE, CIENCIA, CONTA, SITE_DADOS, SITE_PRINCIPAL, Projeto
 
 LINKEDIN = "https://www.linkedin.com/in/camila-pereira-raimundo"
 CSP = (
@@ -162,7 +162,7 @@ def montar(projetos: Sequence[Projeto], degraus: Sequence[dict[str, Any]]) -> st
     cabeca = _cabeca(
         "Camila Pereira Raimundo | Cientista de Dados",
         "Onze projetos de dados, do SQL ao modelo em produção, com os números que cada um mediu.",
-        SITE_PRINCIPAL,
+        SITE_DADOS,
     )
     return f"""{cabeca}
 <body>
@@ -216,7 +216,7 @@ def montar_projeto(p: Projeto, anterior: Projeto, proximo: Projeto) -> str:
     <h1>{escape(p.titulo)}</h1>
     <p class="pergunta">{escape(p.pergunta)}</p>
     {_selo(p)}
-    <p class="acoes"><a class="botao" href="{escape(p.link)}">Ver o código no GitHub</a> <a class="link" href="{SITE_PRINCIPAL}">Todos os projetos</a></p>
+    <p class="acoes"><a class="botao" href="{escape(p.link)}">Ver o código no GitHub</a> <a class="link" href="{SITE_DADOS}">Todos os projetos</a></p>
   </div>
 </header>
 <main id="conteudo">
@@ -254,7 +254,7 @@ def montar_404(endereco: str) -> str:
 <main class="faixa secao">
   <h1>Página não encontrada</h1>
   <p>Este endereço não existe ou mudou de lugar.</p>
-  <p class="acoes"><a class="botao" href="{SITE_PRINCIPAL}">Ver todos os projetos</a></p>
+  <p class="acoes"><a class="botao" href="{SITE_DADOS}">Ver todos os projetos</a></p>
 </main>
 {_rodape("")}"""
 
@@ -263,10 +263,12 @@ def robos(endereco: str) -> str:
     return f"User-agent: *\nAllow: /\n\nSitemap: {endereco}/sitemap.xml\n"
 
 
-def mapa_do_site(endereco: str) -> str:
+def mapa_do_site(endereco: str, *outras: str) -> str:
+    enderecos = [f"{endereco}/", *outras]
+    linhas = "".join(f"  <url><loc>{escape(e)}</loc></url>\n" for e in enderecos)
     return (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-        f"  <url><loc>{escape(endereco)}/</loc></url>\n"
+        f"{linhas}"
         "</urlset>\n"
     )

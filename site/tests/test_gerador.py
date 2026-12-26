@@ -166,7 +166,7 @@ class TestGraficos:
 def test_publico_versionado_esta_atualizado(tmp_path):
     """O site do repositório é o que o gerador produz agora: nada desatualizado."""
     construir(tmp_path / "publico", tmp_path / "projetos")
-    for nome in ("index.html", "404.html", "robots.txt", "sitemap.xml", "estilo.css"):
+    for nome in ("dados/index.html", "404.html", "robots.txt", "sitemap.xml", "estilo.css"):
         novo = (tmp_path / "publico" / nome).read_text(encoding="utf-8")
         versionado = (SITE / "publico" / nome).read_text(encoding="utf-8")
         assert novo == versionado, f"rode `uv run python -m gerador` em site/: {nome} mudou"
@@ -259,7 +259,7 @@ class TestAcabamento:
             assert 'rel="canonical"' in html
 
     def test_imagem_de_compartilhamento_no_tamanho_certo(self):
-        imagens = [SITE / "publico" / "og.png"]
+        imagens = [SITE / "publico" / "og.png", SITE / "publico" / "dados" / "og.png"]
         imagens += [SITE / "projetos" / p.pasta / "og.png" for p in projetos()]
         for imagem in imagens:
             dados = imagem.read_bytes()
@@ -271,12 +271,60 @@ class TestAcabamento:
         assert pagina.index('id="trilha-ciencia"') < pagina.index('id="trilha-analise"')
 
 
+@pytest.fixture(scope="module")
+def inicio() -> str:
+    return (SITE / "publico" / "index.html").read_text(encoding="utf-8")
+
+
+@pytest.fixture(scope="module")
+def tags(inicio: str) -> list[tuple[str, dict[str, str | None]]]:
+    leitor = _Contador()
+    leitor.feed(inicio)
+    return leitor.tags
+
+
+class TestPaginaInicial:
+    """A página inicial é escrita à mão: aqui ficam as regras que ela cumpre."""
+
+    def test_nada_inline_e_csp_fechada(self, inicio, tags):
+        assert not any(tag == "style" or "style" in a for tag, a in tags)
+        assert not any(k.startswith("on") for _, a in tags for k in a)
+        assert all(a.get("src") for tag, a in tags if tag == "script")
+        assert "script-src 'self'" in inicio
+        assert "unsafe" not in inicio
+
+    def test_todo_arquivo_usado_existe(self, inicio):
+        caminhos = set(re.findall(r'(?:src|href|data-src)="(/[^"]+)"', inicio))
+        for css in ("camila.css", "inicio.css"):
+            texto = (SITE / "publico" / css).read_text(encoding="utf-8")
+            caminhos |= set(re.findall(r"url\((/[^)]+)\)", texto))
+        assert len(caminhos) > 15
+        for caminho in caminhos:
+            assert (SITE / "publico" / caminho[1:]).is_file(), caminho
+
+    def test_imagem_tem_texto_e_tamanho(self, tags):
+        imagens = [a for tag, a in tags if tag == "img"]
+        assert len(imagens) >= 7
+        for a in imagens:
+            assert a.get("alt") and a.get("width") and a.get("height"), a
+
+    def test_menu_leva_a_secao_que_existe(self, tags):
+        ids = {a["id"] for _, a in tags if a.get("id")}
+        alvos = {str(a["href"])[1:] for _, a in tags if str(a.get("href", "")).startswith("#")}
+        assert alvos and alvos <= ids
+
+    def test_sem_texto_de_modelo(self, inicio):
+        assert "Espaço para" not in inicio
+        assert "Espaço reservado" not in inicio
+        assert "—" not in inicio
+
+
 def test_site_manda_os_cabecalhos_de_seguranca():
     regra = json.loads((SITE / "vercel.json").read_text(encoding="utf-8"))["headers"][0]
     assert regra["source"] == "/(.*)"
     enviados = {c["key"]: c["value"] for c in regra["headers"]}
     assert "frame-ancestors 'none'" in enviados["Content-Security-Policy"]
-    assert "script-src 'none'" in enviados["Content-Security-Policy"]
+    assert "script-src 'self'" in enviados["Content-Security-Policy"]
     assert enviados["X-Content-Type-Options"] == "nosniff"
     assert enviados["Cross-Origin-Opener-Policy"] == "same-origin"
     assert enviados["Cross-Origin-Embedder-Policy"] == "require-corp"

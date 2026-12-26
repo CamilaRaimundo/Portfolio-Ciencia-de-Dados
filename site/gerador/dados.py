@@ -26,6 +26,7 @@ RAIZ = Path(__file__).resolve().parents[1] / "dados"
 CONTA = "https://github.com/CamilaRaimundo"
 REPOSITORIO = f"{CONTA}/portfolio-dados"
 SITE_PRINCIPAL = "https://camila-raimundo.vercel.app"
+SITE_DADOS = f"{SITE_PRINCIPAL}/dados"
 CIENCIA = "Ciência de Dados"
 ANALISE = "Análise e engenharia de dados"
 

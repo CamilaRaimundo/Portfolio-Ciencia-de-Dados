@@ -1,9 +1,12 @@
 """Constrói o site: `uv run python -m gerador` dentro de `site/`.
 
-Grava a vitrine em `publico/` e, em `projetos/<pasta>/`, a página de cada
+Grava a vitrine dos projetos de dados em `publico/dados/` e, em `projetos/<pasta>/`, a página de cada
 projeto. O site próprio de cada projeto é essa página com o mesmo CSS, as
 mesmas fontes e o mesmo ícone, montado no repositório dele por
 `scripts/exportar_site_do_projeto.py`.
+
+A página inicial (`publico/index.html`, `camila.css`, `inicio.css`, `inicio.js` e
+`pecas.js`) é escrita à mão e o gerador não mexe nela.
 
 O CI roda de novo e falha se o resultado for diferente do que está versionado,
 então número de projeto e site nunca ficam fora de sincronia. As imagens de
@@ -15,7 +18,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from gerador.dados import SITE_PRINCIPAL, projetos, trilha_de_carreira
+from gerador.dados import SITE_DADOS, SITE_PRINCIPAL, projetos, trilha_de_carreira
 from gerador.pagina import mapa_do_site, montar, montar_404, montar_projeto, robos
 
 SITE = Path(__file__).resolve().parents[1]
@@ -26,15 +29,14 @@ def _gravar(caminho: Path, texto: str) -> None:
     caminho.write_text(texto, encoding="utf-8", newline="\n")
 
 
-def _paginas(pasta: Path, endereco: str, principal: str) -> None:
-    _gravar(pasta / "index.html", principal)
+def _apoio(pasta: Path, endereco: str, *outras: str) -> None:
     _gravar(pasta / "404.html", montar_404(endereco))
     _gravar(pasta / "robots.txt", robos(endereco))
-    _gravar(pasta / "sitemap.xml", mapa_do_site(endereco))
+    _gravar(pasta / "sitemap.xml", mapa_do_site(endereco, *outras))
 
 
 def construir(destino: Path = SITE / "publico", paginas: Path | None = None) -> Path:
-    """Grava a vitrine em `destino` e a página de cada projeto em `paginas`.
+    """Grava a vitrine em `destino/dados` e a página de cada projeto em `paginas`.
 
     `paginas` é `projetos/` ao lado de `destino` quando não informado, e não
     dentro dele: a página de cada projeto vai para o site do projeto, não
@@ -49,11 +51,15 @@ def construir(destino: Path = SITE / "publico", paginas: Path | None = None) -> 
     _gravar(destino / "estilo.css", tokens + "\n" + componentes)
 
     lista = projetos()
-    _paginas(destino, SITE_PRINCIPAL, montar(lista, trilha_de_carreira()))
+    vitrine = destino / "dados" / "index.html"
+    _gravar(vitrine, montar(lista, trilha_de_carreira()))
+    _apoio(destino, SITE_PRINCIPAL, SITE_DADOS)
     for i, projeto in enumerate(lista):
         anterior, proximo = lista[i - 1], lista[(i + 1) % len(lista)]
-        _paginas(paginas / projeto.pasta, projeto.site, montar_projeto(projeto, anterior, proximo))
-    return destino / "index.html"
+        pasta = paginas / projeto.pasta
+        _gravar(pasta / "index.html", montar_projeto(projeto, anterior, proximo))
+        _apoio(pasta, projeto.site)
+    return vitrine
 
 
 if __name__ == "__main__":

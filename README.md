@@ -4,7 +4,7 @@ Onze projetos, do SQL ao modelo em produção na nuvem, cada um no seu
 repositório, com site próprio, testes, guia de estudo e os números que ele
 mediu de verdade.
 
-**Site:** [camila-raimundo.vercel.app](https://camila-raimundo.vercel.app) ·
+**Site:** [camila-raimundo.vercel.app](https://camila-raimundo.vercel.app) · [projetos de dados](https://camila-raimundo.vercel.app/dados) ·
 Camila Pereira Raimundo, Cientista de Dados ·
 [LinkedIn](https://www.linkedin.com/in/camila-pereira-raimundo) ·
 [GitHub](https://github.com/CamilaRaimundo)
@@ -51,7 +51,7 @@ cada projeto instala do GitHub por versão.
   os de integração com bancos reais em contêiner (8 do MIS de Recuperação de
   Crédito e 101 do SQL Analítico com PostgreSQL, 86 do SQL Analítico com SQL
   Server), o `dbt build` com 92 nós, os 15 da infraestrutura com provider
-  simulado e os 63 do gerador do site.
+  simulado e os 68 do gerador do site.
 - **Tipagem estrita** (`mypy --strict`) e `ruff` em todo projeto.
 - **Número com origem.** Dado simulado leva o selo "Dados simulados" e
   semente fixa; dado real tem fonte, licença, data de acesso e hash do
@@ -80,7 +80,7 @@ cada projeto instala do GitHub por versão.
 - Todo site passa pelo OWASP ZAP toda semana, em produção.
 - Actions fixadas por SHA, toda ferramenta baixada com hash conferido e
   permissão só de leitura. Os alertas de segurança do GitHub ficam ligados.
-- Cada site sai na Vercel, sem script e com CSP, HSTS e demais cabeçalhos de
+- Cada site sai na Vercel, sem script inline e com CSP, HSTS e demais cabeçalhos de
   segurança.
 
 ## Nuvem
